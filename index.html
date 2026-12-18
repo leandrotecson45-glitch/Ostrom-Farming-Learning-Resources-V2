@@ -2607,6 +2607,13 @@ section[id]{scroll-margin-top:70px}
 .vframe.loading::before{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(255,255,255,.25);border-top-color:var(--sky);border-radius:50%;animation:vspin .8s linear infinite}
 .vclose{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:18px;line-height:1;cursor:pointer}
 .vclose:active{transform:scale(.94)}
+/* Vertical / Pahalang toggle */
+.vshape{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));min-height:44px;padding:0 16px;border:0;border-radius:100px;background:rgba(0,0,0,.6);color:#fff;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.vshape:active{transform:scale(.95)}
+.vframe.vert iframe{inset:0 auto 0 50%;width:min(100%,calc(100dvh*9/16));transform:translateX(-50%)}
+.vbtn.vshape-card{background:var(--brand-sky);color:#10212b}
+.vplayer{transition:aspect-ratio .25s}
+@media(prefers-reduced-motion:reduce){.vplayer{transition:none}}
 </style>
 
 </head>
@@ -3913,7 +3920,18 @@ const isShare=l=>l.includes("sharepoint.com")&&!l.includes("embed.aspx");
 const stack=$("vstack");
 const cards=[];
 function thumbUrl(v){const id=driveId(v.link);return id?"https://drive.google.com/thumbnail?id="+id+"&sz=w480":""}
-function shapeOf(v){return v.ratio==="vertical"||v.ratio==="wide"?v.ratio:(v._shape||"wide")}
+function shapeOf(v){
+  if(v._user)return v._user;
+  return v.ratio==="vertical"||v.ratio==="wide"?v.ratio:(v._shape||"wide");
+}
+function shapeLabel(v){return shapeOf(v)==="vertical"?"\u25AD Pahalang":"\u25AF Vertical"}
+function flipShape(c){
+  c.v._user=shapeOf(c.v)==="vertical"?"wide":"vertical";
+  applyShape(c);
+  if(c.shapeBtn)c.shapeBtn.textContent=shapeLabel(c.v);
+  if(current===c)syncViewerShape();
+}
+let current=null;
 
 function showPoster(c){
   const v=c.v,box=c.box;
@@ -3929,11 +3947,19 @@ function showPoster(c){
 const phoneMQ=window.matchMedia("(max-width:850px),(pointer:coarse)");
 const viewer=document.createElement("div");
 viewer.className="vviewer";viewer.setAttribute("role","dialog");viewer.setAttribute("aria-label","Video player");
-viewer.innerHTML='<div class="vframe"></div><button type="button" class="vclose" aria-label="Isara ang video">\u2715</button>';
+viewer.innerHTML='<div class="vframe"></div><button type="button" class="vclose" aria-label="Isara ang video">\u2715</button><button type="button" class="vshape" aria-label="Palitan ang hugis ng video"></button>';
 document.body.appendChild(viewer);
 const vframe=viewer.querySelector(".vframe");
+const vshapeBtn=viewer.querySelector(".vshape");
+function syncViewerShape(){
+  if(!current)return;
+  vframe.classList.toggle("vert",shapeOf(current.v)==="vertical");
+  vshapeBtn.textContent=shapeLabel(current.v);
+}
+vshapeBtn.onclick=()=>{if(current)flipShape(current)};
 function openViewer(c){
   const v=c.v;
+  current=c;syncViewerShape();
   vframe.innerHTML="";
   const f=makeFrame(v.link,v.title);
   f.loading="eager";
@@ -3949,6 +3975,7 @@ function openViewer(c){
 function closeViewer(fromPop){
   if(!viewer.classList.contains("open"))return;
   viewer.classList.remove("open");
+  current=null;
   vframe.innerHTML="";vframe.classList.remove("loading");
   document.documentElement.style.overflow="";
   if(!fromPop&&history.state&&history.state.vv)history.back();
@@ -3971,6 +3998,7 @@ function play(c){
 }
 function applyShape(c){
   c.box.classList.toggle("vertical",shapeOf(c.v)==="vertical");
+  if(c.shapeBtn)c.shapeBtn.textContent=shapeLabel(c.v);
 }
 function detectShape(c){
   const v=c.v;
@@ -3990,6 +4018,9 @@ VIDEOS.forEach((v,i)=>{
   const d=el.querySelector(".vdesc");if(v.description)d.textContent=v.description;else d.remove();
   const c={v:v,box:el.querySelector(".vplayer")};
   const acts=el.querySelector(".vactions");
+  const sb=document.createElement("button");sb.type="button";sb.className="vbtn vshape-card";
+  sb.textContent=shapeLabel(v);sb.onclick=()=>flipShape(c);
+  c.shapeBtn=sb;acts.appendChild(sb);
   if(fsOK||true){
     const fb=document.createElement("button");fb.type="button";fb.className="vbtn";fb.textContent="\u26F6 Buong screen";
     fb.onclick=()=>{if(phoneMQ.matches){openViewer(c);return}if(!c.box.querySelector("iframe"))play(c);if(fsOK)(c.box.requestFullscreen||c.box.webkitRequestFullscreen).call(c.box)};
