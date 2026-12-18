@@ -180,9 +180,9 @@ font-weight:950;
 
 width:42px;
 
-height:62px;
+height:42px;
 
-border-radius:0px;
+border-radius:13px;
 
 display:flex;
 
@@ -2648,6 +2648,17 @@ section[id]{scroll-margin-top:70px}
 .logo-mark img{width:100%;height:100%;object-fit:contain;display:block}
 .logo.has-logo .logo-mark{width:auto;min-width:42px;max-width:120px}
 .footer-logo img{height:40px;width:auto;vertical-align:middle;margin-right:8px;background:#fff;border-radius:8px;padding:3px}
+
+/* ===== CERTIFICATE ===== */
+.cert-box{margin-top:22px;padding:18px;border-radius:18px;background:#fff;border:2px solid var(--brand-sky);text-align:center;color:#27323a}
+.cert-box h3{font-size:19px;margin-bottom:6px;color:#27323a}
+.cert-box p{font-size:15px;margin-bottom:12px;color:#5f6b75}
+.cert-box input{width:100%;max-width:420px;min-height:48px;padding:10px 14px;border:2px solid #C8C9C7;border-radius:12px;font-size:17px;text-align:center;font-family:inherit;color:#1f2a32}
+.cert-box input:focus{outline:none;border-color:var(--brand-sky)}
+.cert-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.cert-actions button{min-height:48px;padding:10px 22px;border:0;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;color:#fff;background:var(--brand-orange)}
+.cert-actions button.alt{background:#333F48}
+#certCanvas{display:none;width:100%;height:auto;margin-top:16px;border-radius:10px;box-shadow:0 8px 24px rgba(29,37,43,.2)}
 </style>
 
 </head>
@@ -5554,6 +5565,7 @@ onclick="resetDailyQuiz()">
 `;
 
 
+if(score===total){ showCertificateForm(result); }
 result.style.background =
 "#e8f4fb";
 
@@ -5715,6 +5727,100 @@ generateQuiz();
 
 </script>
 
+
+<script>
+/* =========================================================
+   CERTIFICATE (para sa PERFECT SCORE)
+========================================================= */
+function showCertificateForm(result){
+  const box = document.createElement("div");
+  box.className = "cert-box";
+  box.innerHTML =
+    '<h3>\uD83C\uDF93 Kunin ang iyong Certificate!</h3>' +
+    '<p>Isulat ang buong pangalan mo para sa certificate.</p>' +
+    '<input type="text" id="certName" maxlength="40" placeholder="Hal. Juan Dela Cruz" autocomplete="name">' +
+    '<div class="cert-actions"><button type="button" id="certMake">Gumawa ng Certificate</button>' +
+    '<button type="button" class="alt" id="certSave" style="display:none">\u2B07 I-save (PNG)</button></div>' +
+    '<canvas id="certCanvas" width="1600" height="1130"></canvas>';
+  result.appendChild(box);
+  document.getElementById("certMake").onclick = makeCertificate;
+  document.getElementById("certName").addEventListener("keydown", e => { if(e.key === "Enter") makeCertificate(); });
+}
+
+function makeCertificate(){
+  const input = document.getElementById("certName");
+  const name = input.value.trim().replace(/\s+/g," ");
+  if(!name){ input.focus(); input.style.borderColor = "#FA4616"; return; }
+  const logo = new Image();
+  logo.crossOrigin = "anonymous";
+  let done = false;
+  const go = ok => { if(done) return; done = true; drawCertificate(name, ok ? logo : null); };
+  logo.onload = () => go(true);
+  logo.onerror = () => go(false);
+  logo.src = (typeof LOGO_SRC !== "undefined") ? LOGO_SRC : "";
+  setTimeout(() => go(false), 4000);
+}
+
+function drawCertificate(name, logo){
+  const c = document.getElementById("certCanvas"), x = c.getContext("2d");
+  const W = c.width, H = c.height, SLATE = "#333F48", SKY = "#62B5E5", ORANGE = "#FA4616", GREY = "#C8C9C7";
+  const SANS = '"Segoe UI", Arial, sans-serif';
+  x.fillStyle = "#fff"; x.fillRect(0,0,W,H);
+  x.fillStyle = "#f5f9fc"; x.fillRect(60,60,W-120,H-120);
+  x.strokeStyle = SLATE; x.lineWidth = 14; x.strokeRect(40,40,W-80,H-80);
+  x.strokeStyle = SKY; x.lineWidth = 4; x.strokeRect(70,70,W-140,H-140);
+  x.fillStyle = SKY; x.fillRect(0,0,W,22); x.fillStyle = ORANGE; x.fillRect(0,H-22,W,22);
+  x.textAlign = "center"; x.textBaseline = "alphabetic";
+
+  let y = 130;
+  if(logo){
+    const h = 130, w = Math.min(420, logo.width/logo.height*h);
+    x.drawImage(logo, W/2-w/2, y, w, h);
+  }else{
+    x.fillStyle = SLATE; x.font = "800 44px "+SANS; x.fillText("OSTROM CLIMATE", W/2, y+70);
+  }
+  x.fillStyle = SLATE; x.font = "800 82px Georgia, serif"; x.fillText("CERTIFICATE", W/2, 400);
+  x.fillStyle = SKY; x.font = "700 34px "+SANS; x.fillText("O F   C O M P L E T I O N", W/2, 455);
+  x.fillStyle = ORANGE; x.fillRect(W/2-80, 485, 160, 6);
+
+  x.fillStyle = "#5f6b75"; x.font = "28px "+SANS; x.fillText("Ito ay buong pagmamalaking iginagawad kay", W/2, 560);
+
+  let size = 120; x.font = "italic 700 "+size+"px Georgia, serif";
+  while(x.measureText(name).width > W-300 && size > 40){ size -= 4; x.font = "italic 700 "+size+"px Georgia, serif"; }
+  x.fillStyle = SLATE; x.fillText(name, W/2, 700);
+  x.strokeStyle = GREY; x.lineWidth = 3; x.beginPath(); x.moveTo(300,730); x.lineTo(W-300,730); x.stroke();
+
+  x.fillStyle = "#333F48"; x.font = "30px "+SANS;
+  x.fillText("dahil sa matagumpay na pagtatapos ng", W/2, 800);
+  x.font = "800 38px "+SANS; x.fillText("Alternate Wetting and Drying (AWD) Farmer Learning Quiz", W/2, 856);
+  x.fillStyle = ORANGE; x.font = "800 34px "+SANS; x.fillText("PERFECT SCORE: 10 / 10", W/2, 916);
+
+  const date = new Date().toLocaleDateString("fil-PH",{year:"numeric",month:"long",day:"numeric"});
+  x.fillStyle = "#333F48"; x.font = "26px "+SANS; x.textAlign = "left";
+  x.fillText(date, 220, 1024);
+  x.strokeStyle = GREY; x.beginPath(); x.moveTo(200,1036); x.lineTo(560,1036); x.stroke();
+  x.fillStyle = "#5f6b75"; x.font = "20px "+SANS; x.fillText("Petsa", 220, 1066);
+
+  x.textAlign = "right"; x.fillStyle = "#333F48"; x.font = "26px "+SANS;
+  x.fillText("Ostrom Climate Solutions, Inc.", W-220, 1024);
+  x.beginPath(); x.moveTo(W-620,1036); x.lineTo(W-200,1036); x.stroke();
+  x.fillStyle = "#5f6b75"; x.font = "20px "+SANS; x.fillText("Nagbigay", W-220, 1066);
+
+  c.style.display = "block";
+  const save = document.getElementById("certSave");
+  save.style.display = "inline-block";
+  save.onclick = () => {
+    c.toBlob(b => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b);
+      a.download = "AWD-Certificate-" + name.replace(/[^\w]+/g,"-") + ".png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }, "image/png");
+  };
+  c.scrollIntoView({behavior:"smooth", block:"center"});
+}
+</script>
 
 </body>
 
