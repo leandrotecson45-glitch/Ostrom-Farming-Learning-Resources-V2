@@ -2616,6 +2616,59 @@ footer{padding-bottom:calc(43px + env(safe-area-inset-bottom))}
 }
 @media(hover:none){.card:hover,.btn-primary:hover,.quiz-button:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+/* ===== YOUTUBE-STYLE VIDEO LAYOUT ===== */
+#video{max-width:1180px}
+.yt{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"stage side" "meta side";grid-template-rows:auto 1fr;column-gap:28px;align-items:start;max-width:1120px;margin:auto}
+.yt-stage{grid-area:stage;min-width:0;display:flex;justify-content:center;background:#0f1316;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(29,37,43,.25)}
+.yt-stage .player{margin:0;border-radius:0;box-shadow:none}
+.player.loading::before{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border:4px solid rgba(255,255,255,.25);border-top-color:var(--sky);border-radius:50%;animation:ytspin .8s linear infinite;z-index:0}
+@keyframes ytspin{to{transform:rotate(360deg)}}
+.player iframe{z-index:1}
+.yt-meta{grid-area:meta;min-width:0;padding:16px 2px 0}
+.yt-meta h3{color:var(--green-dark);font-size:clamp(19px,2.4vw,24px);line-height:1.25;text-align:left}
+.yt-sub{margin-top:3px;color:var(--muted);font-size:13px;font-weight:600}
+.yt-actions{display:flex;gap:8px;margin:14px 0 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.yt-actions::-webkit-scrollbar{display:none}
+.yt-pill{flex:0 0 auto;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:100px;background:#e9eef2;color:var(--slate);font:700 14px/1 inherit;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s}
+.yt-pill:hover{background:#dbe4ea}
+.yt-pill:active{transform:scale(.97)}
+.yt-pill-main{background:var(--slate);color:#fff}
+.yt-pill-main:hover{background:var(--green-dark)}
+.yt-pill:disabled{opacity:.4;cursor:default}
+.yt-desc{margin-top:10px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--border);color:var(--text);font-size:14.5px}
+.yt-desc[hidden]{display:none}
+.v-hint{text-align:left}
+.yt-side{grid-area:side;position:sticky;top:84px;max-height:calc(100vh - 100px);max-height:calc(100svh - 100px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.yt-side-title{margin-bottom:10px;color:var(--slate);font-size:16px}
+.yt-side-title span{color:var(--muted);font-weight:600;font-size:13px}
+.yt-list{display:flex;flex-direction:column;gap:6px}
+.yt-item{display:flex;gap:12px;width:100%;padding:6px;text-align:left;border:0;border-radius:14px;background:transparent;color:var(--slate);font:inherit;cursor:pointer;transition:background .2s}
+.yt-item:hover{background:#eaf2f8}
+.yt-item.active{background:#dff0fa}
+.yt-thumb{position:relative;flex:0 0 150px;aspect-ratio:16/9;overflow:hidden;border-radius:10px;display:grid;place-items:center;background:linear-gradient(160deg,#333F48,#1d252b);color:#fff}
+.yt-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yt-thumb .yt-ico{position:relative;width:32px;height:32px;display:grid;place-items:center;padding-left:2px;border-radius:50%;background:rgba(0,0,0,.55);font-size:13px}
+.yt-num{position:absolute;left:5px;top:5px;min-width:22px;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:800;font-style:normal;text-align:center}
+.yt-text{min-width:0;flex:1;padding:2px 0}
+.yt-text b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.3}
+.yt-text small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.35}
+.yt-now{display:none;margin-top:5px;color:var(--orange-btn);font-size:12px;font-weight:800}
+.yt-item.active .yt-now{display:block}
+
+@media(max-width:850px){
+#video{padding-top:34px;padding-bottom:40px}
+#video .section-heading{margin-bottom:22px}
+.yt{display:block;margin:0 -18px}
+.yt-stage{position:sticky;top:calc(71px + env(safe-area-inset-top,0px));z-index:60;border-radius:0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.player.vertical{width:min(100%,calc(54vh*9/16));width:min(100%,calc(54svh*9/16))}
+.yt-meta{padding:14px 18px 6px}
+.yt-side{position:static;max-height:none;overflow:visible;padding:10px 12px 0}
+.yt-side-title{padding:0 6px}
+.yt-thumb{flex-basis:140px}
+}
+@media(max-width:380px){.yt-thumb{flex-basis:118px}}
+@media(prefers-reduced-motion:reduce){.player.loading::before{animation:none}}
 </style>
 
 </head>
@@ -3332,18 +3385,34 @@ Panoorin ang mga video tungkol sa AWD at sa proyekto.
 </div>
 
 
-<div class="viewer">
-<div class="stage" id="stage">
+<div class="yt" id="yt">
+
+<div class="yt-stage" id="stage">
 <div class="player vertical" id="player"></div>
-<div class="tools">
-<button class="tool" id="shapeBtn" type="button">↔ Vertical / Pahalang</button>
-<button class="tool" id="fsBtn" type="button">⛶ Full screen</button>
-<a class="tool" id="openBtn" target="_blank" rel="noopener">↗ Buksan sa Drive</a>
 </div>
-<div class="now" aria-live="polite"><h3 id="nowTitle"></h3><p id="nowDesc"></p></div>
-<p class="v-hint">Mag-tap sa ▶ para simulan. Naglo-load lamang ang video kapag pinindot, kaya nakakatipid sa data.</p>
+
+<div class="yt-meta">
+<h3 id="nowTitle" aria-live="polite"></h3>
+<p class="yt-sub"><span id="nowCount"></span> &middot; Ostrom Climate</p>
+
+<div class="yt-actions" role="toolbar" aria-label="Video controls">
+<button class="yt-pill" id="prevBtn" type="button">&#9198; Nauna</button>
+<button class="yt-pill yt-pill-main" id="nextBtn" type="button">Susunod &#9197;</button>
+<button class="yt-pill" id="shareBtn" type="button">&#8599; I-share</button>
+<button class="yt-pill" id="shapeBtn" type="button">&#8596; Vertical / Pahalang</button>
+<button class="yt-pill" id="fsBtn" type="button">&#9974; Full screen</button>
+<a class="yt-pill" id="openBtn" target="_blank" rel="noopener">&#9729; Buksan sa Drive</a>
 </div>
-<div class="playlist" id="playlist"></div>
+
+<p class="yt-desc" id="nowDesc"></p>
+<p class="v-hint">Mag-tap sa &#9654; para simulan. Naglo-load lamang ang video kapag pinindot, kaya nakakatipid sa data.</p>
+</div>
+
+<aside class="yt-side" aria-label="Listahan ng mga video">
+<h4 class="yt-side-title">Mga Video <span id="listCount"></span></h4>
+<div class="yt-list" id="ytList"></div>
+</aside>
+
 </div>
 
 </section>
@@ -3896,10 +3965,12 @@ function makeFrame(link, title){
 const $=id=>document.getElementById(id);
 const driveId=l=>(l.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||[])[1];
 const isShare=l=>l.includes("sharepoint.com")&&!l.includes("embed.aspx");
-const player=$("player"),list=$("playlist");
+const player=$("player"),list=$("ytList");
+let cur=0;
 function thumbUrl(v){const id=driveId(v.link);return id?"https://drive.google.com/thumbnail?id="+id+"&sz=w480":""}
+
 function showPoster(i){
-  const v=VIDEOS[i];player.innerHTML="";
+  const v=VIDEOS[i];player.innerHTML="";player.classList.remove("loading");
   const b=document.createElement("button");b.type="button";b.className="poster";
   b.setAttribute("aria-label","Panoorin: "+v.title);
   const t=thumbUrl(v);
@@ -3911,26 +3982,51 @@ function showPoster(i){
 function play(i){
   const v=VIDEOS[i];
   if(isShare(v.link)){window.open(v.link,"_blank","noopener");return}
-  player.innerHTML="";player.appendChild(makeFrame(v.link,v.title));
+  player.innerHTML="";
+  const f=makeFrame(v.link,v.title);
+  f.loading="eager";
+  player.classList.add("loading");
+  f.addEventListener("load",()=>player.classList.remove("loading"));
+  player.appendChild(f);
 }
 function select(i,go){
-  const v=VIDEOS[i];
+  cur=i;const v=VIDEOS[i];
   $("nowTitle").textContent=v.title;
   $("nowDesc").textContent=v.description||"";$("nowDesc").hidden=!v.description;
+  $("nowCount").textContent="Video "+(i+1)+" ng "+VIDEOS.length;
   player.className="player "+(v.ratio==="wide"?"wide":"vertical");
   $("openBtn").href=v.link;
-  list.querySelectorAll(".pl").forEach((el,k)=>{el.classList.toggle("active",k===i);el.setAttribute("aria-current",k===i)});
-  if(go){play(i);$("stage").scrollIntoView({behavior:"smooth",block:"start"})}else showPoster(i);
+  $("prevBtn").disabled=i===0;
+  $("nextBtn").disabled=i===VIDEOS.length-1;
+  list.querySelectorAll(".yt-item").forEach((el,k)=>{
+    el.classList.toggle("active",k===i);
+    el.setAttribute("aria-current",k===i?"true":"false");
+  });
+  if(go){
+    play(i);
+    const r=$("stage").getBoundingClientRect();
+    if(r.top<60||r.bottom>window.innerHeight)$("yt").scrollIntoView({behavior:"smooth",block:"start"});
+  }else showPoster(i);
 }
+$("listCount").textContent="("+VIDEOS.length+")";
 VIDEOS.forEach((v,i)=>{
-  const b=document.createElement("button");b.type="button";b.className="pl";
-  const t=thumbUrl(v);
-  b.innerHTML='<span class="pl-thumb"><span>\u25B6</span></span><span class="pl-text"><b></b><small>Pindutin para panoorin</small></span>';
+  const b=document.createElement("button");b.type="button";b.className="yt-item";
+  b.innerHTML='<span class="yt-thumb"><i class="yt-num"></i><span class="yt-ico">\u25B6</span></span><span class="yt-text"><b></b><small></small><span class="yt-now">\u25B6 Pinapanood ngayon</span></span>';
+  b.querySelector(".yt-num").textContent=i+1;
   b.querySelector("b").textContent=v.title;
-  if(t){const im=new Image();im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";im.onload=()=>b.querySelector(".pl-thumb").prepend(im);im.src=t}
+  b.querySelector("small").textContent=v.description||"Ostrom Climate learning video";
+  const t=thumbUrl(v);
+  if(t){const im=new Image();im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";im.onload=()=>b.querySelector(".yt-thumb").prepend(im);im.src=t}
   b.onclick=()=>select(i,true);list.appendChild(b);
 });
+$("prevBtn").onclick=()=>{if(cur>0)select(cur-1,true)};
+$("nextBtn").onclick=()=>{if(cur<VIDEOS.length-1)select(cur+1,true)};
 $("shapeBtn").onclick=()=>{const w=player.classList.contains("wide");player.classList.toggle("wide",!w);player.classList.toggle("vertical",w)};
+$("shareBtn").onclick=async()=>{
+  const v=VIDEOS[cur],url=location.href.split("#")[0]+"#video",btn=$("shareBtn");
+  if(navigator.share){try{await navigator.share({title:"Ostrom Climate | "+v.title,text:v.title,url})}catch(e){}}
+  else{try{await navigator.clipboard.writeText(url);btn.textContent="\u2713 Nakopya ang link";setTimeout(()=>btn.textContent="\u2197 I-share",2000)}catch(e){}}
+};
 const fsOK=document.fullscreenEnabled||document.webkitFullscreenEnabled;
 if(fsOK){$("fsBtn").onclick=()=>(player.requestFullscreen||player.webkitRequestFullscreen).call(player)}else $("fsBtn").remove();
 select(0,false);
