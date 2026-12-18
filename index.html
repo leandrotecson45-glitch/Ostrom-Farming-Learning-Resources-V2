@@ -4030,6 +4030,15 @@ const isShare=l=>l.includes("sharepoint.com")&&!l.includes("embed.aspx");
 const player=$("player"),list=$("ytList");
 let cur=0;
 const mq=window.matchMedia("(max-width:850px)");
+function shapeOf(v){return v.ratio==="vertical"||v.ratio==="wide"?v.ratio:(v._shape||"wide")}
+function applyShape(i){if(i===cur)player.className="player "+shapeOf(VIDEOS[i])+(player.classList.contains("loading")?" loading":"")}
+function detectShape(i){
+  const v=VIDEOS[i];if(v.ratio==="vertical"||v.ratio==="wide"||v._shape)return;
+  const id=driveId(v.link);if(!id)return;
+  const im=new Image();im.referrerPolicy="no-referrer";
+  im.onload=()=>{if(im.naturalWidth&&im.naturalHeight){v._shape=im.naturalHeight>im.naturalWidth?"vertical":"wide";applyShape(i)}};
+  im.src="https://drive.google.com/thumbnail?id="+id+"&sz=w480";
+}
 function thumbUrl(v){const id=driveId(v.link);return id?"https://drive.google.com/thumbnail?id="+id+"&sz=w480":""}
 
 function showPoster(i){
@@ -4057,7 +4066,7 @@ function select(i,go){
   $("nowTitle").textContent=v.title;
   $("nowDesc").textContent=v.description||"";$("nowDesc").hidden=!v.description;
   $("nowCount").textContent="Video "+(i+1)+" ng "+VIDEOS.length;
-  player.className="player "+(v.ratio==="vertical"?"vertical":"wide");
+  player.className="player "+shapeOf(v);
   $("openBtn").href=v.link;
   $("prevBtn").disabled=i===0;
   $("nextBtn").disabled=i===VIDEOS.length-1;
@@ -4112,7 +4121,7 @@ VIDEOS.forEach((v,i)=>{
 });
 $("prevBtn").onclick=()=>{if(cur>0)select(cur-1,true)};
 $("nextBtn").onclick=()=>{if(cur<VIDEOS.length-1)select(cur+1,true)};
-$("shapeBtn").onclick=()=>{const w=player.classList.contains("wide");player.classList.toggle("wide",!w);player.classList.toggle("vertical",w)};
+$("shapeBtn").onclick=()=>{const w=player.classList.contains("wide");player.classList.toggle("wide",!w);player.classList.toggle("vertical",w);VIDEOS[cur].ratio=w?"vertical":"wide"};
 $("shareBtn").onclick=async()=>{
   const v=VIDEOS[cur],url=location.href.split("#")[0]+"#video",btn=$("shareBtn");
   if(navigator.share){try{await navigator.share({title:"Ostrom Climate | "+v.title,text:v.title,url})}catch(e){}}
@@ -4120,6 +4129,7 @@ $("shareBtn").onclick=async()=>{
 };
 const fsOK=document.fullscreenEnabled||document.webkitFullscreenEnabled;
 if(fsOK){$("fsBtn").onclick=()=>(player.requestFullscreen||player.webkitRequestFullscreen).call(player)}else $("fsBtn").remove();
+VIDEOS.forEach((v,i)=>detectShape(i));
 select(0,false);
 
 const obs = document.querySelector(".observation-video");
