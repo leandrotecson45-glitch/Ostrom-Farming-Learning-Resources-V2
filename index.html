@@ -2547,99 +2547,7 @@ section[id]{scroll-margin-top:70px}
 .option{flex-wrap:wrap}
 .option.correct-option::after,.option.wrong-answer::after{font-size:11px;margin-left:29px}
 }
-/* ===== VIDEO PLAYER + YOUTUBE / MOBILE PORTAL LAYOUT ===== */
 :root{--sky:#62B5E5;--slate:#333F48;--orange-btn:#FA4616}
-.player{position:relative;margin:0 auto;overflow:hidden;border-radius:20px;background:#0f1316;box-shadow:0 20px 50px rgba(29,37,43,.25)}
-.player.vertical{aspect-ratio:9/16;width:min(100%,calc(72vh*9/16));width:min(100%,calc(72svh*9/16))}
-.player.wide{aspect-ratio:16/9;width:100%}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.player:fullscreen{width:100%!important;height:100%;aspect-ratio:auto;border-radius:0}
-.player:-webkit-full-screen{width:100%!important;height:100%;aspect-ratio:auto;border-radius:0}
-.poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(160deg,#333F48,#1d252b)}
-.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
-.play-ring{position:relative;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;padding-left:6px;font-size:30px;background:var(--orange-btn);box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.poster-title{position:absolute;left:14px;right:14px;bottom:14px;text-align:left;font-size:15px;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.7)}
-.v-hint{margin-top:8px;text-align:center;color:var(--muted);font-size:13px}
-/* ===== YOUTUBE-STYLE VIDEO LAYOUT ===== */
-#video{max-width:1180px}
-.yt{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"stage side" "meta side";grid-template-rows:auto 1fr;column-gap:28px;align-items:start;max-width:1120px;margin:auto}
-.yt-stage{grid-area:stage;min-width:0;display:flex;justify-content:center;background:#0f1316;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(29,37,43,.25)}
-.yt-stage .player{margin:0;border-radius:0;box-shadow:none}
-.player.loading::before{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border:4px solid rgba(255,255,255,.25);border-top-color:var(--sky);border-radius:50%;animation:ytspin .8s linear infinite;z-index:0}
-@keyframes ytspin{to{transform:rotate(360deg)}}
-.player iframe{z-index:1}
-.yt-meta{grid-area:meta;min-width:0;padding:16px 2px 0}
-.yt-meta h3{color:var(--green-dark);font-size:clamp(19px,2.4vw,24px);line-height:1.25;text-align:left}
-.yt-sub{margin-top:3px;color:var(--muted);font-size:13px;font-weight:600}
-.yt-actions{display:flex;gap:8px;margin:14px 0 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
-.yt-actions::-webkit-scrollbar{display:none}
-.yt-pill{flex:0 0 auto;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:100px;background:#e9eef2;color:var(--slate);font:700 14px/1 inherit;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s}
-.yt-pill:hover{background:#dbe4ea}
-.yt-pill:active{transform:scale(.97)}
-.yt-pill-main{background:var(--slate);color:#fff}
-.yt-pill-main:hover{background:var(--green-dark)}
-.yt-pill:disabled{opacity:.4;cursor:default}
-.yt-desc{margin-top:10px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--border);color:var(--text);font-size:14.5px}
-.yt-desc[hidden]{display:none}
-.v-hint{text-align:left}
-.yt-side{grid-area:side;position:sticky;top:84px;max-height:calc(100vh - 100px);max-height:calc(100svh - 100px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
-.yt-side-title{margin-bottom:10px;color:var(--slate);font-size:16px}
-.yt-side-title span{color:var(--muted);font-weight:600;font-size:13px}
-.yt-list{display:flex;flex-direction:column;gap:6px}
-.yt-item{display:flex;gap:12px;width:100%;padding:6px;text-align:left;border:0;border-radius:14px;background:transparent;color:var(--slate);font:inherit;cursor:pointer;transition:background .2s}
-.yt-item:hover{background:#eaf2f8}
-.yt-item.active{background:#dff0fa}
-.yt-thumb{position:relative;flex:0 0 150px;aspect-ratio:16/9;overflow:hidden;border-radius:10px;display:grid;place-items:center;background:linear-gradient(160deg,#333F48,#1d252b);color:#fff}
-.yt-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.yt-thumb .yt-ico{position:relative;width:32px;height:32px;display:grid;place-items:center;padding-left:2px;border-radius:50%;background:rgba(0,0,0,.55);font-size:13px}
-.yt-num{position:absolute;left:5px;top:5px;min-width:22px;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:800;font-style:normal;text-align:center}
-.yt-text{min-width:0;flex:1;padding:2px 0}
-.yt-text b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.3}
-.yt-text small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.35}
-.yt-now{display:none;margin-top:5px;color:var(--orange-btn);font-size:12px;font-weight:800}
-.yt-item.active .yt-now{display:block}
-
-.yt-viewer{display:contents}
-.yt-bar{display:none}
-@media (max-width:850px),(orientation:landscape) and (max-height:520px) and (pointer:coarse){
-#video{padding-top:34px;padding-bottom:40px}
-#video .section-heading{margin-bottom:20px}
-.yt{display:block;margin:0}
-
-/* portal: card grid */
-.yt-side{position:static;max-height:none;overflow:visible;padding:0}
-.yt-side-title{padding:0 2px;font-size:15px}
-.yt-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:560px){.yt-list{grid-template-columns:1fr}}
-.yt-item{flex-direction:column;gap:0;padding:0;overflow:hidden;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 6px 18px rgba(29,37,43,.07)}
-.yt-item:hover,.yt-item.active{background:#fff}
-.yt-thumb{flex:none;width:100%;aspect-ratio:16/9;border-radius:0}
-.yt-thumb .yt-ico{width:48px;height:48px;padding-left:3px;font-size:18px;background:var(--orange-btn);box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.yt-num{left:8px;top:8px}
-.yt-text{width:100%;padding:10px 11px 13px}
-.yt-text b{font-size:14px}
-.yt-now{display:none!important}
-
-/* portal: true full-screen player, video fits the whole screen */
-.yt-viewer{position:fixed;inset:0;z-index:10001;display:none;background:#000;overflow:hidden}
-.yt.open .yt-viewer{display:block}
-.yt-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:0;box-shadow:none;background:#000}
-.player.vertical{aspect-ratio:9/16;height:auto;width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16))}
-.player.wide{aspect-ratio:16/9;width:100vw}
-.yt-bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) 24px calc(10px + env(safe-area-inset-left,0px));background:linear-gradient(rgba(0,0,0,.7),transparent);color:#fff;pointer-events:none}
-.yt-bar button{pointer-events:auto}
-.yt-close,.yt-bar-btn{flex:0 0 auto;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:16px;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.yt-bar-btn:disabled{opacity:.35}
-.yt-bar-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:800;text-shadow:0 1px 5px rgba(0,0,0,.8)}
-.yt-meta{position:absolute;left:0;right:0;bottom:0;z-index:6;display:none;max-height:55vh;max-height:55dvh;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:16px 14px calc(14px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:#f4f9fc;box-shadow:0 -10px 30px rgba(0,0,0,.45)}
-.yt.menu .yt-meta{display:block}
-.yt-meta h3{display:block;font-size:17px}
-.yt-sub{display:block}
-.v-hint{display:none}
-.yt-actions{flex-wrap:wrap;overflow:visible;margin:12px 0 6px}
-.yt-desc{margin-top:8px;font-size:13.5px}
-}
-@media(prefers-reduced-motion:reduce){.player.loading::before{animation:none}}
 
 /* ===== OSTROM BRAND COLOURS ===== */
 :root{--brand-slate:#333F48;--brand-sky:#62B5E5;--brand-grey:#C8C9C7;--brand-orange:#FA4616}
@@ -2661,41 +2569,36 @@ section[id]{scroll-margin-top:70px}
 .cert-actions button.alt{background:#333F48}
 #certCanvas{display:none;width:100%;height:auto;margin-top:16px;border-radius:10px;box-shadow:0 8px 24px rgba(29,37,43,.2)}
 
-/* ===== VIDEO FITS ANY SCREEN + ROTATION ===== */
-/* Full-screen player: the frame fills the whole screen and the player
-   (Drive / YouTube) fits the video inside it, so vertical videos fill the
-   height in portrait and wide videos fill the width in landscape. */
-@media (max-width:850px),(orientation:landscape) and (max-height:520px) and (pointer:coarse){
-.yt-viewer{height:100vh;height:100dvh;width:100vw;width:100dvw}
-.yt-stage{padding:0;align-items:center;justify-content:center}
-.player.vertical,.player.wide{height:auto;max-width:none;max-height:100vh;max-height:100dvh}
-.player.vertical{aspect-ratio:9/16;width:min(100vw,calc(100vh*9/16));width:min(100dvw,calc(100dvh*9/16))}
-.player.wide{aspect-ratio:16/9;width:min(100vw,calc(100vh*16/9));width:min(100dvw,calc(100dvh*16/9))}
-.yt-meta{max-height:60vh;max-height:60dvh}
+/* ===== VIDEOS: SUNOD-SUNOD NA LISTAHAN (MOBILE FIRST) ===== */
+#video{max-width:760px}
+.vstack{display:flex;flex-direction:column;gap:22px}
+.vcard{background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(29,37,43,.07)}
+.vplayer{position:relative;width:100%;aspect-ratio:16/9;margin:0 auto;background:#0f1316;overflow:hidden}
+.vplayer.vertical{aspect-ratio:9/16;width:min(100%,calc(78vh*9/16));width:min(100%,calc(78svh*9/16))}
+.vplayer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000;z-index:1}
+.vplayer:fullscreen{width:100%!important;height:100%;aspect-ratio:auto}
+.vplayer:-webkit-full-screen{width:100%!important;height:100%;aspect-ratio:auto}
+.vplayer.loading::before{content:"";position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border:3px solid rgba(255,255,255,.25);border-top-color:var(--sky);border-radius:50%;animation:vspin .8s linear infinite;z-index:0}
+@keyframes vspin{to{transform:rotate(360deg)}}
+.vposter{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(160deg,#333F48,#1d252b)}
+.vposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.vplay{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;padding-left:4px;font-size:22px;line-height:1;background:var(--orange-btn);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.vposter:active .vplay{transform:scale(.94)}
+.vbody{padding:14px 16px 16px}
+.vtop{display:flex;align-items:center;gap:10px}
+.vnum{flex:0 0 auto;min-width:28px;height:28px;padding:0 8px;display:grid;place-items:center;border-radius:100px;background:var(--slate);color:#fff;font-size:13px;font-weight:800}
+.vbody h3{color:var(--green-dark);font-size:17px;line-height:1.3;text-align:left}
+.vdesc{margin-top:8px;color:var(--muted);font-size:14.5px}
+.vactions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vbtn{min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:100px;background:#e9eef2;color:var(--slate);font-family:inherit;font-size:14px;font-weight:700;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer}
+.vbtn:active{transform:scale(.97)}
+@media(max-width:560px){
+#video{padding-left:14px;padding-right:14px}
+.vcard{border-radius:16px}
+.vbtn{flex:1 1 calc(50% - 4px)}
+.vplay{width:50px;height:50px;font-size:20px}
 }
-/* landscape phones: more cards per row, compact bottom sheet */
-@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){
-.yt-list{grid-template-columns:repeat(4,minmax(0,1fr))}
-.yt-thumb{aspect-ratio:16/10}
-.yt-meta{left:auto;right:0;width:min(46vw,420px);top:0;max-height:none;border-radius:22px 0 0 22px;padding-right:calc(14px + env(safe-area-inset-right,0px))}
-.yt-bar{padding-top:calc(6px + env(safe-area-inset-top,0px))}
-}
-/* ===== MOBILE VIDEO FIX ===== */
-/* Panatilihin ang tamang aspect ratio na itinatakda ng
-   .player.vertical (9:16) at .player.wide (16:9).
-   Huwag i-force ang lahat ng player sa 16:9. */
-@media (max-width:850px),(orientation:landscape) and (max-height:520px) and (pointer:coarse){
-  .player iframe{
-    width:100%;
-    height:100%;
-    border:0;
-    display:block;
-  }
-}
-/* tablets / desktop: keep the player within the visible height */
-@media (min-width:851px){
-.player.vertical{width:min(100%,calc(72vh*9/16));width:min(100%,calc(72dvh*9/16))}
-}
+@media(prefers-reduced-motion:reduce){.vplayer.loading::before{animation:none}}
 </style>
 
 </head>
@@ -3428,47 +3331,7 @@ Panoorin ang mga video tungkol sa AWD at sa proyekto.
 </div>
 
 
-<div class="yt" id="yt">
-
-<div class="yt-viewer" id="viewer" role="dialog" aria-label="Video player">
-
-<div class="yt-bar">
-<button class="yt-close" id="closeBtn" type="button" aria-label="Isara ang video">&#10005;</button>
-<span class="yt-bar-title" id="barTitle"></span>
-<button class="yt-bar-btn" id="barPrev" type="button" aria-label="Nakaraang video">&#9198;</button>
-<button class="yt-bar-btn" id="barNext" type="button" aria-label="Susunod na video">&#9197;</button>
-<button class="yt-bar-btn" id="moreBtn" type="button" aria-label="Higit pang opsyon" aria-expanded="false">&#8942;</button>
-</div>
-
-<div class="yt-stage" id="stage">
-<div class="player wide" id="player"></div>
-</div>
-
-<div class="yt-meta">
-<h3 id="nowTitle" aria-live="polite"></h3>
-<p class="yt-sub"><span id="nowCount"></span> &middot; Ostrom Climate</p>
-
-<div class="yt-actions" role="toolbar" aria-label="Video controls">
-<button class="yt-pill" id="prevBtn" type="button">&#9198; Nauna</button>
-<button class="yt-pill yt-pill-main" id="nextBtn" type="button">Susunod &#9197;</button>
-<button class="yt-pill" id="shareBtn" type="button">&#8599; I-share</button>
-<button class="yt-pill" id="shapeBtn" type="button">&#8596; Vertical / Pahalang</button>
-<button class="yt-pill" id="fsBtn" type="button">&#9974; Full screen</button>
-<a class="yt-pill" id="openBtn" target="_blank" rel="noopener">&#9729; Buksan sa Drive</a>
-</div>
-
-<p class="yt-desc" id="nowDesc"></p>
-<p class="v-hint">Mag-tap sa &#9654; para simulan. Naglo-load lamang ang video kapag pinindot, kaya nakakatipid sa data.</p>
-</div>
-
-</div>
-
-<aside class="yt-side" aria-label="Listahan ng mga video">
-<h4 class="yt-side-title">Mga Video <span id="listCount"></span></h4>
-<div class="yt-list" id="ytList"></div>
-</aside>
-
-</div>
+<div class="vstack" id="vstack"></div>
 
 </section>
 
@@ -4039,110 +3902,65 @@ function makeFrame(link, title){
 const $=id=>document.getElementById(id);
 const driveId=l=>(l.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||[])[1];
 const isShare=l=>l.includes("sharepoint.com")&&!l.includes("embed.aspx");
-const player=$("player"),list=$("ytList");
-let cur=0;
-const mq=window.matchMedia("(max-width:850px)");
-function shapeOf(v){return v.ratio==="vertical"||v.ratio==="wide"?v.ratio:(v._shape||"wide")}
-function applyShape(i){if(i===cur)player.className="player "+shapeOf(VIDEOS[i])+(player.classList.contains("loading")?" loading":"")}
-function detectShape(i){
-  const v=VIDEOS[i];if(v.ratio==="vertical"||v.ratio==="wide"||v._shape)return;
-  const id=driveId(v.link);if(!id)return;
-  const im=new Image();im.referrerPolicy="no-referrer";
-  im.onload=()=>{if(im.naturalWidth&&im.naturalHeight){v._shape=im.naturalHeight>im.naturalWidth?"vertical":"wide";applyShape(i)}};
-  im.src="https://drive.google.com/thumbnail?id="+id+"&sz=w480";
-}
+const stack=$("vstack");
+const cards=[];
 function thumbUrl(v){const id=driveId(v.link);return id?"https://drive.google.com/thumbnail?id="+id+"&sz=w480":""}
+function shapeOf(v){return v.ratio==="vertical"||v.ratio==="wide"?v.ratio:(v._shape||"wide")}
 
-function showPoster(i){
-  const v=VIDEOS[i];player.innerHTML="";player.classList.remove("loading");
-  const b=document.createElement("button");b.type="button";b.className="poster";
+function showPoster(c){
+  const v=c.v,box=c.box;
+  box.innerHTML="";box.classList.remove("loading");
+  const b=document.createElement("button");b.type="button";b.className="vposter";
   b.setAttribute("aria-label","Panoorin: "+v.title);
   const t=thumbUrl(v);
   if(t){const im=new Image();im.alt="";im.referrerPolicy="no-referrer";im.onload=()=>b.prepend(im);im.src=t}
-  b.insertAdjacentHTML("beforeend",'<span class="play-ring">\u25B6</span>');
-  const s=document.createElement("span");s.className="poster-title";s.textContent=v.title;b.appendChild(s);
-  b.onclick=()=>play(i);player.appendChild(b);
+  b.insertAdjacentHTML("beforeend",'<span class="vplay">\u25B6</span>');
+  b.onclick=()=>play(c);
+  box.appendChild(b);
 }
-function play(i){
-  const v=VIDEOS[i];
+function play(c){
+  const v=c.v;
   if(isShare(v.link)){window.open(v.link,"_blank","noopener");return}
-  player.innerHTML="";
+  /* isa lang ang tumutugtog: ibalik sa poster ang iba para makatipid sa data */
+  cards.forEach(o=>{if(o!==c&&o.box.querySelector("iframe"))showPoster(o)});
+  c.box.innerHTML="";
   const f=makeFrame(v.link,v.title);
   f.loading="eager";
-  player.classList.add("loading");
-  f.addEventListener("load",()=>player.classList.remove("loading"));
-  player.appendChild(f);
+  c.box.classList.add("loading");
+  f.addEventListener("load",()=>c.box.classList.remove("loading"));
+  c.box.appendChild(f);
 }
-function select(i,go){
-  cur=i;const v=VIDEOS[i];
-  $("nowTitle").textContent=v.title;
-  $("nowDesc").textContent=v.description||"";$("nowDesc").hidden=!v.description;
-  $("nowCount").textContent="Video "+(i+1)+" ng "+VIDEOS.length;
-  player.className="player "+shapeOf(v);
-  $("openBtn").href=v.link;
-  $("prevBtn").disabled=i===0;
-  $("nextBtn").disabled=i===VIDEOS.length-1;
-  $("barPrev").disabled=i===0;$("barNext").disabled=i===VIDEOS.length-1;
-  list.querySelectorAll(".yt-item").forEach((el,k)=>{
-    el.classList.toggle("active",k===i);
-    el.setAttribute("aria-current",k===i?"true":"false");
-  });
-  $("barTitle").textContent=v.title;
-  if(go){
-    if(mq.matches)openViewer();
-    play(i);
-    if(!mq.matches){
-      const r=$("stage").getBoundingClientRect();
-      if(r.top<60||r.bottom>window.innerHeight)$("yt").scrollIntoView({behavior:"smooth",block:"start"});
-    }
-  }else showPoster(i);
+function applyShape(c){
+  c.box.classList.toggle("vertical",shapeOf(c.v)==="vertical");
 }
-/* Mobile portal: buksan/isara ang player */
-function openViewer(){
-  const y=$("yt");
-  if(y.classList.contains("open"))return;
-  y.classList.add("open");
-  document.documentElement.style.overflow="hidden";
-  history.pushState({yt:1},"");
+function detectShape(c){
+  const v=c.v;
+  if(v.ratio==="vertical"||v.ratio==="wide")return;
+  const t=thumbUrl(v);if(!t)return;
+  const im=new Image();im.referrerPolicy="no-referrer";
+  im.onload=()=>{if(im.naturalWidth&&im.naturalHeight){v._shape=im.naturalHeight>im.naturalWidth?"vertical":"wide";applyShape(c)}};
+  im.src=t;
 }
-function closeViewer(fromPop){
-  const y=$("yt");
-  if(!y.classList.contains("open"))return;
-  y.classList.remove("open","menu");
-  document.documentElement.style.overflow="";
-  showPoster(cur);
-  if(!fromPop&&history.state&&history.state.yt)history.back();
-}
-window.addEventListener("popstate",()=>closeViewer(true));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeViewer()});
-mq.addEventListener&&mq.addEventListener("change",e=>{if(!e.matches)closeViewer()});
-$("closeBtn").onclick=()=>closeViewer();
-$("barPrev").onclick=()=>$("prevBtn").click();
-$("barNext").onclick=()=>$("nextBtn").click();
-$("moreBtn").onclick=()=>{const on=$("yt").classList.toggle("menu");$("moreBtn").setAttribute("aria-expanded",on)};
-$("listCount").textContent="("+VIDEOS.length+")";
-VIDEOS.forEach((v,i)=>{
-  const b=document.createElement("button");b.type="button";b.className="yt-item";
-  b.innerHTML='<span class="yt-thumb"><i class="yt-num"></i><span class="yt-ico">\u25B6</span></span><span class="yt-text"><b></b><small></small><span class="yt-now">\u25B6 Pinapanood ngayon</span></span>';
-  b.querySelector(".yt-num").textContent=i+1;
-  b.querySelector("b").textContent=v.title;
-  b.querySelector("small").textContent=v.description||"Ostrom Climate learning video";
-  const t=thumbUrl(v);
-  if(t){const im=new Image();im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";im.onload=()=>b.querySelector(".yt-thumb").prepend(im);im.src=t}
-  b.onclick=()=>select(i,true);list.appendChild(b);
-});
-$("prevBtn").onclick=()=>{if(cur>0)select(cur-1,true)};
-$("nextBtn").onclick=()=>{if(cur<VIDEOS.length-1)select(cur+1,true)};
-$("shapeBtn").onclick=()=>{const w=player.classList.contains("wide");player.classList.toggle("wide",!w);player.classList.toggle("vertical",w);VIDEOS[cur].ratio=w?"vertical":"wide"};
-$("shareBtn").onclick=async()=>{
-  const v=VIDEOS[cur],url=location.href.split("#")[0]+"#video",btn=$("shareBtn");
-  if(navigator.share){try{await navigator.share({title:"Ostrom Climate | "+v.title,text:v.title,url})}catch(e){}}
-  else{try{await navigator.clipboard.writeText(url);btn.textContent="\u2713 Nakopya ang link";setTimeout(()=>btn.textContent="\u2197 I-share",2000)}catch(e){}}
-};
 const fsOK=document.fullscreenEnabled||document.webkitFullscreenEnabled;
-if(fsOK){$("fsBtn").onclick=()=>(player.requestFullscreen||player.webkitRequestFullscreen).call(player)}else $("fsBtn").remove();
-VIDEOS.forEach((v,i)=>detectShape(i));
-select(0,false);
+VIDEOS.forEach((v,i)=>{
+  v.title=v.title||("Video "+(i+1));
+  const el=document.createElement("article");el.className="vcard";
+  el.innerHTML='<div class="vplayer"></div><div class="vbody"><div class="vtop"><span class="vnum"></span><h3></h3></div><p class="vdesc"></p><div class="vactions"></div></div>';
+  el.querySelector(".vnum").textContent=i+1;
+  el.querySelector("h3").textContent=v.title;
+  const d=el.querySelector(".vdesc");if(v.description)d.textContent=v.description;else d.remove();
+  const c={v:v,box:el.querySelector(".vplayer")};
+  const acts=el.querySelector(".vactions");
+  if(fsOK){
+    const fb=document.createElement("button");fb.type="button";fb.className="vbtn";fb.textContent="\u26F6 Full screen";
+    fb.onclick=()=>{if(!c.box.querySelector("iframe"))play(c);(c.box.requestFullscreen||c.box.webkitRequestFullscreen).call(c.box)};
+    acts.appendChild(fb);
+  }
+  const ob=document.createElement("a");ob.className="vbtn";ob.target="_blank";ob.rel="noopener";ob.href=v.link;ob.textContent="\u2601 Buksan sa Drive";
+  acts.appendChild(ob);
+  cards.push(c);stack.appendChild(el);
+  applyShape(c);showPoster(c);detectShape(c);
+});
 
 const obs = document.querySelector(".observation-video");
 if(OBSERVATION_VIDEO){
