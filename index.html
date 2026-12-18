@@ -6,10 +6,10 @@
 <meta charset="UTF-8">
 
 <meta name="viewport"
-content="width=device-width, initial-scale=1, viewport-fit=cover">
+content="width=device-width, initial-scale=1.0">
 
 <meta name="theme-color"
-content="#333F48">
+content="#27323a">
 
 <meta name="description"
 content="Ostrom Climate - Alternate Wetting and Drying Farmer Learning Resource">
@@ -29,11 +29,11 @@ Ostrom Climate | AWD Farmer Learning
 :root{
 
 --green:#333F48;
---green-dark:#263038;
+--green-dark:#27323a;
 --green-deep:#1d252b;
 
 --green-light:#e8f4fb;
---green-soft:#f4f9fc;
+--green-soft:#f5f9fc;
 
 --lime:#62B5E5;
 
@@ -41,18 +41,18 @@ Ostrom Climate | AWD Farmer Learning
 
 --yellow:#f5c84b;
 
---red:#FA4616;
---red-light:#fff0eb;
+--red:#dc3545;
+--red-light:#fff0f0;
 
---correct:#1A74A8;
---correct-light:#e6f3fb;
+--correct:#20a15a;
+--correct-light:#e8f7ed;
 
---text:#1f2a31;
---muted:#58646d;
+--text:#1f2a32;
+--muted:#5f6b75;
 
 --white:#ffffff;
 
---border:#dbe3e9;
+--border:#d3e1ea;
 
 --shadow:
 0 15px 45px rgba(29,37,43,.09);
@@ -85,20 +85,20 @@ background:
 
 radial-gradient(
 circle at 0% 0%,
-rgba(98,181,229,.16),
+rgba(98,181,229,.13),
 transparent 25%
 ),
 
 radial-gradient(
 circle at 100% 15%,
-rgba(250,70,22,.05),
+rgba(98,181,229,.08),
 transparent 25%
 ),
 
 linear-gradient(
 180deg,
 #ffffff 0%,
-#eef5fa 100%
+#eaf4fa 100%
 );
 
 line-height:1.6;
@@ -180,9 +180,9 @@ font-weight:950;
 
 width:42px;
 
-height:42px;
+height:62px;
 
-border-radius:13px;
+border-radius:0px;
 
 display:flex;
 
@@ -226,7 +226,7 @@ padding:
 
 border-radius:10px;
 
-color:#3c4852;
+color:#3d4a54;
 
 text-decoration:none;
 
@@ -841,12 +841,12 @@ background:
 linear-gradient(
 135deg,
 #e8f4fb,
-#f6fafd
+#f5f9fc
 );
 
 border:
 1px solid
-#d3e6f2;
+#d3e6f3;
 
 }
 
@@ -983,7 +983,7 @@ overflow:hidden;
 
 border-radius:26px;
 
-background:#0f1316;
+background:#050805;
 
 box-shadow:
 0 25px 65px
@@ -1273,7 +1273,7 @@ padding-top:13px;
 
 border-top:
 1px solid
-#e8eef2;
+#eceff2;
 
 color:
 var(--muted);
@@ -1307,12 +1307,12 @@ background:
 linear-gradient(
 135deg,
 #e8f4fb,
-#f6fafd
+#f5f9fc
 );
 
 border:
 1px solid
-#d3e6f2;
+#d3e6f3;
 
 }
 
@@ -1357,7 +1357,7 @@ gap:9px;
 
 margin-bottom:10px;
 
-color:#3c4852;
+color:#3d4a54;
 
 font-size:14px;
 
@@ -1422,7 +1422,7 @@ aspect-ratio:9 / 16;
 
 padding:5px;
 
-background:#14191d;
+background:#06140c;
 
 border-radius:25px;
 
@@ -1480,7 +1480,7 @@ color:white;
 
 box-shadow:
 0 14px 35px
-rgba(38,48,56,.20);
+rgba(38,47,54,.20);
 
 }
 
@@ -1637,7 +1637,7 @@ padding:
 margin-bottom:6px;
 
 background:
-#f6fafd;
+#f5f9fc;
 
 border:
 1px solid
@@ -1662,7 +1662,7 @@ background:
 var(--green-light);
 
 border-color:
-#a9d3ee;
+#c8d9e6;
 
 }
 
@@ -1690,7 +1690,7 @@ border:
 var(--correct) !important;
 
 color:
-#12577f;
+#27323a;
 
 font-weight:800;
 
@@ -1732,7 +1732,7 @@ border:
 var(--red) !important;
 
 color:
-#b53410;
+#a51e2b;
 
 font-weight:800;
 
@@ -1789,11 +1789,11 @@ background:
 var(--correct-light);
 
 color:
-#12577f;
+#333F48;
 
 border:
 1px solid
-#a9d3ee;
+#c8d9e6;
 
 }
 
@@ -1803,11 +1803,11 @@ background:
 var(--red-light);
 
 color:
-#b53410;
+#b42332;
 
 border:
 1px solid
-#f6b9a5;
+#f0bdc2;
 
 }
 
@@ -1973,7 +1973,7 @@ left:23px;
 width:2px;
 
 background:
-#c8d6df;
+#c8d9e6;
 
 }
 
@@ -2088,7 +2088,7 @@ var(--green)
 
 box-shadow:
 0 20px 55px
-rgba(38,48,56,.20);
+rgba(38,47,54,.20);
 
 }
 
@@ -2547,45 +2547,8 @@ section[id]{scroll-margin-top:70px}
 .option{flex-wrap:wrap}
 .option.correct-option::after,.option.wrong-answer::after{font-size:11px;margin-left:29px}
 }
-
-/* ===== OSTROM BRAND + MOBILE VIDEO VIEWER ===== */
-:root{--sky:#62B5E5;--slate:#333F48;--grey:#C8C9C7;--orange:#FA4616;--orange-btn:#D93A0F;--blue-ink:#1A74A8}
-body{background:linear-gradient(180deg,#fff 0%,#eef5fa 100%)}
-header{padding-top:env(safe-area-inset-top);border-bottom:3px solid var(--sky)}
-.navbar{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
-footer{padding-bottom:calc(43px + env(safe-area-inset-bottom))}
-:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.logo{text-decoration:none;color:var(--slate);min-height:44px}
-.logo-img{display:none;height:65px;width:auto;max-width:160px;object-fit:contain}
-.logo.has-logo .logo-img{display:block}
-.logo.has-logo .wordmark{display:none}
-.wordmark{display:flex;align-items:center;gap:9px;line-height:1.1}
-.wordmark svg{width:36px;height:36px;flex-shrink:0}
-.wordmark b{display:block;font-size:17px;font-weight:800;letter-spacing:-.2px}
-.wordmark small{display:block;font-size:11px;font-weight:700;color:var(--blue-ink)}
-.footer-logo{margin-bottom:10px}
-.footer-logo .logo-img{background:#fff;padding:8px 14px;border-radius:12px;height:54px;margin:0 auto}
-.footer-logo.has-logo .logo-img{display:block}
-.footer-logo.has-logo .ft-text{display:none}
-.badge,.section-label{color:var(--blue-ink)}
-.badge{background:#e8f4fb}
-.hero h1 span{color:var(--orange)}
-.section-heading h2::after,.rules-title h2::after,.observation-content h2::after{content:"";display:block;width:56px;height:5px;margin:12px auto 0;border-radius:2px;background:var(--sky)}
-.observation-content h2::after{margin-left:0}
-.btn-primary,.quiz-button{background:var(--slate)}
-.hero-actions .btn-primary{background:var(--orange-btn)}
-.btn-primary:hover,.quiz-button:hover{background:var(--green-dark)}
-.hero-actions .btn-primary:hover{background:#b92f09}
-.btn-secondary,.retake-button{color:var(--slate)}
-.retake-button{border-color:var(--slate)}
-.daily-banner,.cta{background:linear-gradient(135deg,#333F48,#27323a)}
-.cta{border-bottom:6px solid var(--sky)}
-.option.wrong-answer::after{background:#C23A12}
-.nav-links a:hover{color:var(--slate)}
-
-/* video viewer */
-.viewer{max-width:1080px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;align-items:start}
-.stage{min-width:0;scroll-margin-top:78px}
+/* ===== VIDEO PLAYER + YOUTUBE / MOBILE PORTAL LAYOUT ===== */
+:root{--sky:#62B5E5;--slate:#333F48;--orange-btn:#FA4616}
 .player{position:relative;margin:0 auto;overflow:hidden;border-radius:20px;background:#0f1316;box-shadow:0 20px 50px rgba(29,37,43,.25)}
 .player.vertical{aspect-ratio:9/16;width:min(100%,calc(72vh*9/16));width:min(100%,calc(72svh*9/16))}
 .player.wide{aspect-ratio:16/9;width:100%}
@@ -2596,27 +2559,7 @@ footer{padding-bottom:calc(43px + env(safe-area-inset-bottom))}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
 .play-ring{position:relative;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;padding-left:6px;font-size:30px;background:var(--orange-btn);box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .poster-title{position:absolute;left:14px;right:14px;bottom:14px;text-align:left;font-size:15px;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.7)}
-.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 6px}
-.tool{min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--slate);font:700 14px/1 inherit;text-decoration:none;cursor:pointer}
-.now h3{margin-top:8px;text-align:center;color:var(--slate);font-size:19px}
-.now p{text-align:center;color:var(--muted);font-size:14px}
 .v-hint{margin-top:8px;text-align:center;color:var(--muted);font-size:13px}
-.playlist{display:flex;flex-direction:column;gap:10px}
-.pl{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:8px;text-align:left;border:2px solid var(--border);border-radius:14px;background:#fff;color:var(--slate);font:inherit;cursor:pointer}
-.pl.active{border-color:var(--sky);background:#eef7fd}
-.pl-thumb{position:relative;flex:0 0 88px;height:56px;overflow:hidden;border-radius:9px;display:grid;place-items:center;background:var(--slate);color:#fff}
-.pl-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pl-thumb span{position:relative;font-size:16px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.pl-text b{display:block;font-size:15px;line-height:1.3}
-.pl-text small{color:var(--muted);font-size:12px}
-@media(max-width:850px){
-.viewer{grid-template-columns:1fr;gap:16px}
-.playlist{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:10px;margin:0 -15px;padding:4px 15px 12px}
-.pl{flex:0 0 76%;max-width:290px;width:auto;scroll-snap-align:start}
-}
-@media(hover:none){.card:hover,.btn-primary:hover,.quiz-button:hover{transform:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
-
 /* ===== YOUTUBE-STYLE VIDEO LAYOUT ===== */
 #video{max-width:1180px}
 .yt{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"stage side" "meta side";grid-template-rows:auto 1fr;column-gap:28px;align-items:start;max-width:1120px;margin:auto}
@@ -2676,22 +2619,35 @@ footer{padding-bottom:calc(43px + env(safe-area-inset-bottom))}
 .yt-text b{font-size:14px}
 .yt-now{display:none!important}
 
-/* portal: full-screen player that fits the phone */
-.yt-viewer{position:fixed;inset:0;z-index:10001;display:none;flex-direction:column;background:#0f1316;overflow:hidden}
-.yt.open .yt-viewer{display:flex}
-.yt-bar{display:flex;align-items:center;gap:10px;flex:0 0 auto;padding:calc(8px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 8px calc(12px + env(safe-area-inset-left,0px));color:#fff}
-.yt-close{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
-.yt-bar-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:800}
-.yt-stage{flex:0 0 auto;border-radius:0;box-shadow:none;background:#000}
-.player.vertical{width:min(100%,calc(46vh*9/16));width:min(100%,calc(46dvh*9/16))}
-.yt-meta{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:10px;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:#f4f9fc}
-.yt-meta h3{font-size:19px}
-}
-@media(max-width:850px) and (orientation:landscape){
-.player.vertical{width:min(100%,calc(62vh*9/16));width:min(100%,calc(62dvh*9/16))}
-.player.wide{width:min(100%,calc(62dvh*16/9))}
+/* portal: true full-screen player, video fits the whole screen */
+.yt-viewer{position:fixed;inset:0;z-index:10001;display:none;background:#000;overflow:hidden}
+.yt.open .yt-viewer{display:block}
+.yt-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:0;box-shadow:none;background:#000}
+.player.vertical{aspect-ratio:9/16;height:auto;width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16))}
+.player.wide{aspect-ratio:16/9;width:100vw}
+.yt-bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) 24px calc(10px + env(safe-area-inset-left,0px));background:linear-gradient(rgba(0,0,0,.7),transparent);color:#fff;pointer-events:none}
+.yt-bar button{pointer-events:auto}
+.yt-close,.yt-bar-btn{flex:0 0 auto;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:16px;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.yt-bar-btn:disabled{opacity:.35}
+.yt-bar-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:800;text-shadow:0 1px 5px rgba(0,0,0,.8)}
+.yt-meta{position:absolute;left:0;right:0;bottom:0;z-index:6;display:none;max-height:55vh;max-height:55dvh;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:16px 14px calc(14px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:#f4f9fc;box-shadow:0 -10px 30px rgba(0,0,0,.45)}
+.yt.menu .yt-meta{display:block}
+.yt-meta h3{display:block;font-size:17px}
+.yt-sub{display:block}
+.v-hint{display:none}
+.yt-actions{flex-wrap:wrap;overflow:visible;margin:12px 0 6px}
+.yt-desc{margin-top:8px;font-size:13.5px}
 }
 @media(prefers-reduced-motion:reduce){.player.loading::before{animation:none}}
+
+/* ===== OSTROM BRAND COLOURS ===== */
+:root{--brand-slate:#333F48;--brand-sky:#62B5E5;--brand-grey:#C8C9C7;--brand-orange:#FA4616}
+.btn-primary{background:var(--brand-orange)!important;color:#fff!important;border-color:var(--brand-orange)!important}
+.btn-primary:hover{background:#D93A0F!important;border-color:#D93A0F!important}
+.logo-mark{background:#fff!important;border:2px solid var(--brand-sky);overflow:hidden;padding:2px}
+.logo-mark img{width:100%;height:100%;object-fit:contain;display:block}
+.logo.has-logo .logo-mark{width:auto;min-width:42px;max-width:120px}
+.footer-logo img{height:40px;width:auto;vertical-align:middle;margin-right:8px;background:#fff;border-radius:8px;padding:3px}
 </style>
 
 </head>
@@ -2708,10 +2664,26 @@ HEADER
 
 <nav class="navbar">
 
-<a class="logo" href="#home" aria-label="Ostrom Climate - Home"><img class="logo-img" alt="Ostrom Climate" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"><span class="wordmark"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#333F48"/><path d="M18 7c4.5 5.2 7 8.6 7 12a7 7 0 0 1-14 0c0-3.4 2.5-6.8 7-12z" fill="#62B5E5"/><path d="M13 22.5c1.5 2.4 4.8 3.6 8 2.2" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span><b>Ostrom Climate</b><small>AWD Farmer Learning</small></span></span></a>
+<div class="logo">
+
+<div class="logo-mark">
+🌱
+</div>
+
+<span>
+Ostrom Climate • AWD
+</span>
+
+</div>
 
 
-<button class="menu-btn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+<button
+class="menu-btn"
+onclick="toggleMenu()">
+
+☰
+
+</button>
 
 
 <ul
@@ -3415,6 +3387,9 @@ Panoorin ang mga video tungkol sa AWD at sa proyekto.
 <div class="yt-bar">
 <button class="yt-close" id="closeBtn" type="button" aria-label="Isara ang video">&#10005;</button>
 <span class="yt-bar-title" id="barTitle"></span>
+<button class="yt-bar-btn" id="barPrev" type="button" aria-label="Nakaraang video">&#9198;</button>
+<button class="yt-bar-btn" id="barNext" type="button" aria-label="Susunod na video">&#9197;</button>
+<button class="yt-bar-btn" id="moreBtn" type="button" aria-label="Higit pang opsyon" aria-expanded="false">&#8942;</button>
 </div>
 
 <div class="yt-stage" id="stage">
@@ -3907,7 +3882,9 @@ FOOTER
 
 <div class="footer">
 
-<div class="footer-logo"><img class="logo-img footer-img" alt="Ostrom Climate" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"><span class="ft-text">Ostrom Climate • AWD</span></div>
+<div class="footer-logo">
+🌱 Ostrom Climate • AWD
+</div>
 
 <p>
 Alternate Wetting and Drying
@@ -3937,6 +3914,23 @@ Ostrom Climate Solutions, Inc. is not allowed.
 </footer>
 
 
+
+<script>
+/* LOGO: ilagay ang logo file (hal. logo.png) sa parehong folder ng Index.html.
+   Palitan ang pangalan dito kung iba ang file name. */
+const LOGO_SRC = "https://user78085.na.imgto.link/public/20261218/6df20cd405bc1fc43b9a4db0-ostrom-climate-solutions-inc-logo.avif";
+(function(){
+  const img = new Image();
+  img.alt = "Ostrom Climate logo";
+  img.onload = function(){
+    const mark = document.querySelector(".logo-mark");
+    if(mark){ mark.textContent = ""; mark.appendChild(img); document.querySelector(".logo").classList.add("has-logo"); }
+    const fl = document.querySelector(".footer-logo");
+    if(fl){ const c = img.cloneNode(); fl.textContent = " Ostrom Climate \u2022 AWD"; fl.prepend(c); }
+  };
+  img.src = LOGO_SRC;
+})();
+</script>
 
 <script>
 /* =========================================================
@@ -4031,6 +4025,7 @@ function select(i,go){
   $("openBtn").href=v.link;
   $("prevBtn").disabled=i===0;
   $("nextBtn").disabled=i===VIDEOS.length-1;
+  $("barPrev").disabled=i===0;$("barNext").disabled=i===VIDEOS.length-1;
   list.querySelectorAll(".yt-item").forEach((el,k)=>{
     el.classList.toggle("active",k===i);
     el.setAttribute("aria-current",k===i?"true":"false");
@@ -4056,7 +4051,7 @@ function openViewer(){
 function closeViewer(fromPop){
   const y=$("yt");
   if(!y.classList.contains("open"))return;
-  y.classList.remove("open");
+  y.classList.remove("open","menu");
   document.documentElement.style.overflow="";
   showPoster(cur);
   if(!fromPop&&history.state&&history.state.yt)history.back();
@@ -4065,6 +4060,9 @@ window.addEventListener("popstate",()=>closeViewer(true));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeViewer()});
 mq.addEventListener&&mq.addEventListener("change",e=>{if(!e.matches)closeViewer()});
 $("closeBtn").onclick=()=>closeViewer();
+$("barPrev").onclick=()=>$("prevBtn").click();
+$("barNext").onclick=()=>$("nextBtn").click();
+$("moreBtn").onclick=()=>{const on=$("yt").classList.toggle("menu");$("moreBtn").setAttribute("aria-expanded",on)};
 $("listCount").textContent="("+VIDEOS.length+")";
 VIDEOS.forEach((v,i)=>{
   const b=document.createElement("button");b.type="button";b.className="yt-item";
@@ -4758,28 +4756,6 @@ d:"Awtomatikong mawawala lahat ng greenhouse gas",
 answer:"a"
 }
 
-
-,
-{q:'Ano ang tawag sa tubong ginagamit upang makita ang lebel ng tubig sa lupa?',a:'Observation Well',b:'Rain gauge',c:'Pilapil',d:'Pinitak',answer:"a"},
-{q:'Ano ang pinitak?',a:'Hating bahagi ng palayan na napapalibutan ng pilapil',b:'Uri ng pataba',c:'Kasangkapan sa pag-aani',d:'Marka sa Observation Well',answer:"a"},
-{q:'Tag-araw man o tag-ulan, hanggang ilang sm lamang ang patubig sa AWD?',a:'2 sm',b:'5 sm',c:'10 sm',d:'20 sm',answer:"b"},
-{q:'Kung may nakikitang tubig sa Observation Well, ano ang dapat gawin?',a:'Huwag munang magpatubig',b:'Magpatubig agad ng 15 sm',c:'Mag-ani na',d:'Palitan ang Observation Well',answer:"a"},
-{q:'Ano ang dapat simulan 20 araw pagkatapos ng lipat-tanim o sabog-tanim?',a:'AWD',b:'Pag-aani',c:'Pagbubungkal',d:'Pagsasaing',answer:"a"},
-{q:'Ano ang epekto ng AWD sa lawak na mapapatubigan sa isang patubigan?',a:'Lumalawak ito',b:'Lumiliit ito',c:'Walang pagbabago',d:'Nawawala ang patubig',answer:"a"},
-{q:'Ilang araw makalipas mag-abono dapat may 3–5 sm na tubig sa pinitak?',a:'1 araw',b:'7 araw',c:'20 araw',d:'30 araw',answer:"b"},
-{q:'Ano ang maaaring mangyari kung kulang sa tubig sa panahon ng pamumulaklak?',a:'Tulyapis o kalog na butil',b:'Mas maraming ani',c:'Mas matangkad na palay',d:'Walang epekto',answer:"a"},
-{q:'Anong uri ng lupa ang may huling patubig na 10–14 araw bago umani?',a:'Lagkitin',b:'Buhaghag',c:'Galas',d:'Mabuhangin',answer:"a"},
-{q:'Anong uri ng lupa ang may huling patubig na 7 araw bago umani?',a:'Lagkitin',b:'Buhaghag o galas',c:'Putik lamang',d:'Lahat ng lupa',answer:"b"},
-{q:'Hanggang saang marka ibabaon ang Observation Well kapag tag-araw?',a:'WS',b:'DS',c:'OW',d:'GHG',answer:"b"},
-{q:'Bukod sa pagtitipid ng tubig, ano pa ang naitutulong ng AWD sa kalikasan?',a:'Nababawasan ang greenhouse gas',b:'Dumadami ang greenhouse gas',c:'Nauubos ang pilapil',d:'Wala',answer:"a"},
-{q:'Bakit binibisita ang Observation Well isang araw bago magpatubig?',a:'Para malaman kung kailangan nang magpatubig',b:'Para mag-ani',c:'Para magtanim ng binhi',d:'Para mag-abono',answer:"a"},
-{q:'Alin ang HINDI benepisyo ng AWD?',a:'Pagtitipid ng tubig',b:'Mas maayos na patubigan',c:'Dagdag na greenhouse gas',d:'Mas malawak na mapapatubigan',answer:"c"},
-{q:'Ano ang pinakamababang pagtitipid sa tubig na binabanggit ng AWD guide?',a:'5%',b:'15%',c:'25%',d:'50%',answer:"c"},
-{q:'Ano ang ibig sabihin ng WS at DS?',a:'WS = tag-ulan, DS = tag-araw',b:'WS = tag-araw, DS = tag-ulan',c:'WS = pag-aani, DS = pagtatanim',d:'WS = pataba, DS = binhi',answer:"a"},
-{q:'Sa anong yugto ng palay mahalagang panatilihin ang 5 sm na tubig?',a:'Pamumulaklak',b:'Pagkatapos umani',c:'Bago magtanim',d:'Pagbebenta',answer:"a"},
-{q:'Ano ang gabay ng magsasaka upang hindi manghula sa pagpapatubig?',a:'Observation Well',b:'Hula ng kapitbahay',c:'Kalendaryo lamang',d:'Dami ng ulap',answer:"a"},
-{q:'Gaano kalalim ang patubig isang araw bago mag-abono?',a:'1 sm',b:'5 sm',c:'15 sm',d:'30 sm',answer:"b"},
-{q:'Para lamang ba sa tag-araw ang AWD?',a:'Hindi, tag-araw man o tag-ulan',b:'Oo, tag-araw lamang',c:'Oo, tag-ulan lamang',d:'Hindi ito magagamit sa palay',answer:"a"},
 ];
 
 
@@ -4923,25 +4899,40 @@ return copy;
 GENERATE TODAY'S QUESTIONS
 ========================================================= */
 
-function dayNumber(){const t=new Date();return Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/86400000)}
-function roundOrder(r){return seededShuffle(questionBank.map((_,i)=>i),createSeed("round-"+r))}
 function getTodaysQuestions(){
-  /* 10 bagong tanong kada araw. Iikot ang buong bank bago umulit (60 tanong = 6 na araw na walang ulit). */
-  const N=questionBank.length,start=dayNumber()*10,key=getDateKey(),out=[],used=new Set();
-  const cache={};
-  for(let k=0;k<10;k++){
-    const idx=start+k,r=Math.floor(idx/N);
-    const order=cache[r]||(cache[r]=roundOrder(r));
-    let i=order[idx%N];
-    while(used.has(i))i=(i+1)%N;
-    used.add(i);out.push(questionBank[i]);
-  }
-  /* iba-iba rin ang pagkakasunod ng tanong at ng A-D bawat araw */
-  return seededShuffle(out,createSeed(key+"-q")).map((q,n)=>{
-    const keys=seededShuffle(["a","b","c","d"],createSeed(key+"-o"+n)),o={q:q.q};
-    keys.forEach((old,pos)=>{const L="abcd"[pos];o[L]=q[old];if(old===q.answer)o.answer=L});
-    return o;
-  });
+
+const dateKey =
+getDateKey();
+
+const seed =
+createSeed(dateKey);
+
+
+/*
+
+Shuffle the complete question bank
+using today's date.
+
+*/
+
+const shuffled =
+seededShuffle(
+questionBank,
+seed
+);
+
+
+/*
+
+Take exactly 10.
+
+*/
+
+return shuffled.slice(
+0,
+10
+);
+
 }
 
 
@@ -5567,7 +5558,7 @@ result.style.background =
 "#e8f4fb";
 
 result.style.color =
-"#263038";
+"#27323a";
 
 
 result.scrollIntoView({
@@ -5725,39 +5716,6 @@ generateQuiz();
 </script>
 
 
-<script>
-window.toggleMenu=function(){
-  var n=document.getElementById("navLinks"),b=document.querySelector(".menu-btn");
-  var open=n.classList.toggle("active");b.setAttribute("aria-expanded",open);b.textContent=open?"\u2715":"\u2630";
-};
-function closeMenu(){var n=document.getElementById("navLinks"),b=document.querySelector(".menu-btn");n.classList.remove("active");b.setAttribute("aria-expanded","false");b.textContent="\u2630"}
-document.addEventListener("click",function(e){if(!e.target.closest(".menu-btn")&&(!e.target.closest("header")||e.target.closest(".nav-links a")))closeMenu()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
-</script>
-<script>
-/* LOGO: ilagay dito ang pangalan ng logo file (hal. "logo.png") o buong link / data URI. */
-const LOGO_SRC="https://user78085.na.imgto.link/public/20261218/6df20cd405bc1fc43b9a4db0-ostrom-climate-solutions-inc-logo.avif";
-document.querySelectorAll(".logo-img").forEach(function(i){i.src=LOGO_SRC});
-
-/* Naka-save na score at streak (sa cellphone ng gumagamit) */
-function dk(off){const d=new Date();d.setDate(d.getDate()-off);return"awd-"+d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function showSaved(){
-  try{
-    let st=0;for(let o=localStorage.getItem(dk(0))!==null?0:1;localStorage.getItem(dk(o))!==null;o++)st++;
-    const t=localStorage.getItem(dk(0)),el=document.getElementById("quizSetInfo");
-    el.textContent="10 bagong tanong ngayong araw; iba na ulit bukas."+(t!==null?" Score mo ngayon: "+t+"/10.":"")+(st>1?" \uD83D\uDD25 "+st+" araw na sunod-sunod!":"");
-  }catch(e){}
-}
-const _chk=checkDailyQuiz,_gen=generateQuiz;
-checkDailyQuiz=function(){
-  _chk();
-  try{
-    if(!document.querySelector(".unanswered-feedback")){localStorage.setItem(dk(0),document.querySelectorAll(".correct-feedback").length);showSaved()}
-  }catch(e){}
-};
-generateQuiz=function(){_gen();showSaved()};
-showSaved();
-</script>
 </body>
 
 </html>
