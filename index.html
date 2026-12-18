@@ -14,6 +14,8 @@ content="#27323a">
 <meta name="description"
 content="Ostrom Climate - Alternate Wetting and Drying Farmer Learning Resource">
 
+<link rel="preconnect" href="https://i.ytimg.com">
+
 <title>
 Ostrom Climate | AWD Farmer Learning
 </title>
@@ -2581,7 +2583,13 @@ section[id]{scroll-margin-top:70px}
 .vplayer.loading::before{content:"";position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border:3px solid rgba(255,255,255,.25);border-top-color:var(--sky);border-radius:50%;animation:vspin .8s linear infinite;z-index:0}
 @keyframes vspin{to{transform:rotate(360deg)}}
 .vposter{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(160deg,#333F48,#1d252b)}
-.vposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.vposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:vcover .35s ease both;transition:transform .5s ease}
+.vposter::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,37,43,.10) 0%,rgba(29,37,43,0) 40%,rgba(29,37,43,.55) 100%);pointer-events:none}
+@keyframes vcover{from{opacity:0}to{opacity:1}}
+@media(hover:hover){.vposter:hover img{transform:scale(1.04)}.vposter:hover .vplay{transform:scale(1.08)}}
+.vposter:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
+.vplay{z-index:1;transition:transform .2s ease}
+.vlabel{position:absolute;z-index:1;left:12px;bottom:12px;padding:5px 11px;border-radius:100px;background:rgba(255,255,255,.94);color:#27323a;font-size:12px;font-weight:800;line-height:1.2;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .vplay{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;padding-left:4px;font-size:22px;line-height:1;background:var(--orange-btn);box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .vposter:active .vplay{transform:scale(.94)}
 .vbody{padding:14px 16px 16px}
@@ -2598,7 +2606,7 @@ section[id]{scroll-margin-top:70px}
 .vbtn{flex:1 1 calc(50% - 4px)}
 .vplay{width:50px;height:50px;font-size:20px}
 }
-@media(prefers-reduced-motion:reduce){.vplayer.loading::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.vplayer.loading::before{animation:none}.vposter img{animation:none;transition:none}}
 /* Buong-screen na viewer para sa phone: malaki ang espasyo kaya tama ang player ng Drive */
 .vviewer{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:10001;background:#000;display:none}
 .vviewer.open{display:block}
@@ -3811,7 +3819,7 @@ FOOTER
 <div class="footer">
 
 <div class="footer-logo">
-🌱 Ostrom Climate • AWD
+🌱 Ostrom Climate Solution• AWD
 </div>
 
 <p>
@@ -3833,7 +3841,7 @@ Ostrom Climate Solutions, Inc. is not allowed.
 
 <div class="footer-bottom">
 
-© 2026 Ostrom Climate Project
+© 2026 Ostrom Climate Solution Project
 
 </div>
 
@@ -3866,6 +3874,9 @@ const LOGO_SRC = "https://user78085.na.imgto.link/public/20261218/6df20cd405bc1f
    Kopyahin ang isang { ... }, idagdag sa listahan, at palitan
    ang title, description at link (Google Drive, YouTube o SharePoint).
    Huwag kalimutan ang kuwit (,) sa pagitan ng bawat video.
+   COVER PHOTO: kusang kinukuha mula sa YouTube/Drive. Kung gusto mo ng sarili mong
+   larawan, idagdag ang  cover: "images/pangalan.jpg"  (o link ng larawan).
+   Opsyonal din: duration: "3:45"  para may label sa cover.
 ========================================================= */
 const VIDEOS = [
   {
@@ -3921,7 +3932,17 @@ const driveId=l=>(l.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||[])[1];
 const isShare=l=>l.includes("sharepoint.com")&&!l.includes("embed.aspx");
 const stack=$("vstack");
 const cards=[];
-function thumbUrl(v){const id=driveId(v.link);return id?"https://drive.google.com/thumbnail?id="+id+"&sz=w480":""}
+const ytId=l=>(l.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
+/* Cover photo: 1) sariling "cover" mo, 2) Google Drive, 3) YouTube. Sunod-sunod ang fallback. */
+function thumbUrls(v){
+  if(v.cover)return [v.cover];
+  const d=driveId(v.link);
+  if(d)return ["https://drive.google.com/thumbnail?id="+d+"&sz=w640"];
+  const y=ytId(v.link);
+  if(y)return ["https://i.ytimg.com/vi/"+y+"/maxresdefault.jpg","https://i.ytimg.com/vi/"+y+"/hqdefault.jpg"];
+  return [];
+}
+function thumbUrl(v){return thumbUrls(v)[0]||""}
 function shapeOf(v){
   return v.ratio==="vertical"||v.ratio==="wide"?v.ratio:(v._shape||"wide");
 }
@@ -3932,9 +3953,18 @@ function showPoster(c){
   box.innerHTML="";box.classList.remove("loading");
   const b=document.createElement("button");b.type="button";b.className="vposter";
   b.setAttribute("aria-label","Panoorin: "+v.title);
-  const t=thumbUrl(v);
-  if(t){const im=new Image();im.alt="";im.referrerPolicy="no-referrer";im.onload=()=>b.prepend(im);im.src=t}
+  const urls=thumbUrls(v);
+  const tryCover=i=>{
+    if(i>=urls.length)return;
+    const im=new Image();im.alt="";im.decoding="async";im.referrerPolicy="no-referrer";
+    /* maxresdefault na wala ay 120px na placeholder lang: lumipat sa susunod */
+    im.onload=()=>{if(im.naturalWidth<=120&&i<urls.length-1){tryCover(i+1);return}b.prepend(im)};
+    im.onerror=()=>tryCover(i+1);
+    im.src=urls[i];
+  };
+  tryCover(0);
   b.insertAdjacentHTML("beforeend",'<span class="vplay">\u25B6</span>');
+  if(v.duration){const lb=document.createElement("span");lb.className="vlabel";lb.textContent=v.duration;b.appendChild(lb)}
   b.onclick=()=>play(c);
   box.appendChild(b);
 }
@@ -4011,6 +4041,7 @@ function applyShape(c){
 function detectShape(c){
   const v=c.v;
   if(v.ratio==="vertical"||v.ratio==="wide")return;
+  if(ytId(v.link)&&!v.cover)return;
   const t=thumbUrl(v);if(!t)return;
   const im=new Image();im.referrerPolicy="no-referrer";
   im.onload=()=>{if(im.naturalWidth&&im.naturalHeight){v._shape=im.naturalHeight>im.naturalWidth?"vertical":"wide";applyShape(c)}};
@@ -4040,7 +4071,7 @@ VIDEOS.forEach((v,i)=>{
     fb.onclick=()=>{if(phoneMQ.matches){openViewer(c);return}if(!c.box.querySelector("iframe"))play(c);if(fsOK)(c.box.requestFullscreen||c.box.webkitRequestFullscreen).call(c.box)};
     acts.appendChild(fb);
   }
-  const ob=document.createElement("a");ob.className="vbtn";ob.target="_blank";ob.rel="noopener";ob.href=v.link;ob.textContent="\u2601 Buksan sa Drive";
+  const ob=document.createElement("a");ob.className="vbtn";ob.target="_blank";ob.rel="noopener";ob.href=v.link;ob.textContent=driveId(v.link)?"\u2601 Buksan sa Drive":ytId(v.link)?"\u25B6 Buksan sa YouTube":"\u2197 Buksan ang link";
   acts.appendChild(ob);
   cards.push(c);stack.appendChild(el);
   applyShape(c);showPoster(c);detectShape(c);
