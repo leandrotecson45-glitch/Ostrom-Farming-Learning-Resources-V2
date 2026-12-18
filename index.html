@@ -2656,18 +2656,41 @@ footer{padding-bottom:calc(43px + env(safe-area-inset-bottom))}
 .yt-now{display:none;margin-top:5px;color:var(--orange-btn);font-size:12px;font-weight:800}
 .yt-item.active .yt-now{display:block}
 
+.yt-viewer{display:contents}
+.yt-bar{display:none}
 @media(max-width:850px){
 #video{padding-top:34px;padding-bottom:40px}
-#video .section-heading{margin-bottom:22px}
-.yt{display:block;margin:0 -18px}
-.yt-stage{position:sticky;top:calc(71px + env(safe-area-inset-top,0px));z-index:60;border-radius:0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.player.vertical{width:min(100%,calc(54vh*9/16));width:min(100%,calc(54svh*9/16))}
-.yt-meta{padding:14px 18px 6px}
-.yt-side{position:static;max-height:none;overflow:visible;padding:10px 12px 0}
-.yt-side-title{padding:0 6px}
-.yt-thumb{flex-basis:140px}
+#video .section-heading{margin-bottom:20px}
+.yt{display:block;margin:0}
+
+/* portal: card grid */
+.yt-side{position:static;max-height:none;overflow:visible;padding:0}
+.yt-side-title{padding:0 2px;font-size:15px}
+.yt-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.yt-item{flex-direction:column;gap:0;padding:0;overflow:hidden;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 6px 18px rgba(29,37,43,.07)}
+.yt-item:hover,.yt-item.active{background:#fff}
+.yt-thumb{flex:none;width:100%;aspect-ratio:4/5;border-radius:0}
+.yt-thumb .yt-ico{width:48px;height:48px;padding-left:3px;font-size:18px;background:var(--orange-btn);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.yt-num{left:8px;top:8px}
+.yt-text{width:100%;padding:10px 11px 13px}
+.yt-text b{font-size:14px}
+.yt-now{display:none!important}
+
+/* portal: full-screen player that fits the phone */
+.yt-viewer{position:fixed;inset:0;z-index:10001;display:none;flex-direction:column;background:#0f1316;overflow:hidden}
+.yt.open .yt-viewer{display:flex}
+.yt-bar{display:flex;align-items:center;gap:10px;flex:0 0 auto;padding:calc(8px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 8px calc(12px + env(safe-area-inset-left,0px));color:#fff}
+.yt-close{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
+.yt-bar-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:800}
+.yt-stage{flex:0 0 auto;border-radius:0;box-shadow:none;background:#000}
+.player.vertical{width:min(100%,calc(46vh*9/16));width:min(100%,calc(46dvh*9/16))}
+.yt-meta{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:10px;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:#f4f9fc}
+.yt-meta h3{font-size:19px}
 }
-@media(max-width:380px){.yt-thumb{flex-basis:118px}}
+@media(max-width:850px) and (orientation:landscape){
+.player.vertical{width:min(100%,calc(62vh*9/16));width:min(100%,calc(62dvh*9/16))}
+.player.wide{width:min(100%,calc(62dvh*16/9))}
+}
 @media(prefers-reduced-motion:reduce){.player.loading::before{animation:none}}
 </style>
 
@@ -3387,6 +3410,13 @@ Panoorin ang mga video tungkol sa AWD at sa proyekto.
 
 <div class="yt" id="yt">
 
+<div class="yt-viewer" id="viewer" role="dialog" aria-label="Video player">
+
+<div class="yt-bar">
+<button class="yt-close" id="closeBtn" type="button" aria-label="Isara ang video">&#10005;</button>
+<span class="yt-bar-title" id="barTitle"></span>
+</div>
+
 <div class="yt-stage" id="stage">
 <div class="player vertical" id="player"></div>
 </div>
@@ -3406,6 +3436,8 @@ Panoorin ang mga video tungkol sa AWD at sa proyekto.
 
 <p class="yt-desc" id="nowDesc"></p>
 <p class="v-hint">Mag-tap sa &#9654; para simulan. Naglo-load lamang ang video kapag pinindot, kaya nakakatipid sa data.</p>
+</div>
+
 </div>
 
 <aside class="yt-side" aria-label="Listahan ng mga video">
@@ -3967,6 +3999,7 @@ const driveId=l=>(l.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||[])[1];
 const isShare=l=>l.includes("sharepoint.com")&&!l.includes("embed.aspx");
 const player=$("player"),list=$("ytList");
 let cur=0;
+const mq=window.matchMedia("(max-width:850px)");
 function thumbUrl(v){const id=driveId(v.link);return id?"https://drive.google.com/thumbnail?id="+id+"&sz=w480":""}
 
 function showPoster(i){
@@ -4002,12 +4035,36 @@ function select(i,go){
     el.classList.toggle("active",k===i);
     el.setAttribute("aria-current",k===i?"true":"false");
   });
+  $("barTitle").textContent=v.title;
   if(go){
+    if(mq.matches)openViewer();
     play(i);
-    const r=$("stage").getBoundingClientRect();
-    if(r.top<60||r.bottom>window.innerHeight)$("yt").scrollIntoView({behavior:"smooth",block:"start"});
+    if(!mq.matches){
+      const r=$("stage").getBoundingClientRect();
+      if(r.top<60||r.bottom>window.innerHeight)$("yt").scrollIntoView({behavior:"smooth",block:"start"});
+    }
   }else showPoster(i);
 }
+/* Mobile portal: buksan/isara ang player */
+function openViewer(){
+  const y=$("yt");
+  if(y.classList.contains("open"))return;
+  y.classList.add("open");
+  document.documentElement.style.overflow="hidden";
+  history.pushState({yt:1},"");
+}
+function closeViewer(fromPop){
+  const y=$("yt");
+  if(!y.classList.contains("open"))return;
+  y.classList.remove("open");
+  document.documentElement.style.overflow="";
+  showPoster(cur);
+  if(!fromPop&&history.state&&history.state.yt)history.back();
+}
+window.addEventListener("popstate",()=>closeViewer(true));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeViewer()});
+mq.addEventListener&&mq.addEventListener("change",e=>{if(!e.matches)closeViewer()});
+$("closeBtn").onclick=()=>closeViewer();
 $("listCount").textContent="("+VIDEOS.length+")";
 VIDEOS.forEach((v,i)=>{
   const b=document.createElement("button");b.type="button";b.className="yt-item";
