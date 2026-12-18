@@ -2610,10 +2610,12 @@ section[id]{scroll-margin-top:70px}
 /* Vertical / Pahalang toggle */
 .vshape{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));min-height:44px;padding:0 16px;border:0;border-radius:100px;background:rgba(0,0,0,.6);color:#fff;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .vshape:active{transform:scale(.95)}
-.vframe.vert iframe{inset:0 auto 0 50%;width:min(100%,calc(100dvh*9/16));transform:translateX(-50%)}
+.vinner{position:absolute;inset:0}
 .vbtn.vshape-card{background:var(--brand-sky);color:#10212b}
-.vplayer{transition:aspect-ratio .25s}
-@media(prefers-reduced-motion:reduce){.vplayer{transition:none}}
+/* Horizontal: kung nakatayo ang phone, iikot ang player nang 90 degrees para pahalang */
+@media(orientation:portrait){
+.vviewer.land .vinner{inset:auto;top:0;left:0;width:100vh;width:100dvh;height:100vw;height:100dvw;transform-origin:top left;transform:translateX(100vw) rotate(90deg);transform:translateX(100dvw) rotate(90deg)}
+}
 </style>
 
 </head>
@@ -3921,15 +3923,7 @@ const stack=$("vstack");
 const cards=[];
 function thumbUrl(v){const id=driveId(v.link);return id?"https://drive.google.com/thumbnail?id="+id+"&sz=w480":""}
 function shapeOf(v){
-  if(v._user)return v._user;
   return v.ratio==="vertical"||v.ratio==="wide"?v.ratio:(v._shape||"wide");
-}
-function shapeLabel(v){return shapeOf(v)==="vertical"?"\u25AD Pahalang":"\u25AF Vertical"}
-function flipShape(c){
-  c.v._user=shapeOf(c.v)==="vertical"?"wide":"vertical";
-  applyShape(c);
-  if(c.shapeBtn)c.shapeBtn.textContent=shapeLabel(c.v);
-  if(current===c)syncViewerShape();
 }
 let current=null;
 
@@ -3947,19 +3941,32 @@ function showPoster(c){
 const phoneMQ=window.matchMedia("(max-width:850px),(pointer:coarse)");
 const viewer=document.createElement("div");
 viewer.className="vviewer";viewer.setAttribute("role","dialog");viewer.setAttribute("aria-label","Video player");
-viewer.innerHTML='<div class="vframe"></div><button type="button" class="vclose" aria-label="Isara ang video">\u2715</button><button type="button" class="vshape" aria-label="Palitan ang hugis ng video"></button>';
+viewer.innerHTML='<div class="vinner"><div class="vframe"></div><button type="button" class="vclose" aria-label="Isara ang video">\u2715</button><button type="button" class="vshape" aria-label="Horizontal o nakatayong view"></button></div>';
 document.body.appendChild(viewer);
 const vframe=viewer.querySelector(".vframe");
 const vshapeBtn=viewer.querySelector(".vshape");
+let landscape=false;
 function syncViewerShape(){
-  if(!current)return;
-  vframe.classList.toggle("vert",shapeOf(current.v)==="vertical");
-  vshapeBtn.textContent=shapeLabel(current.v);
+  viewer.classList.toggle("land",landscape);
+  vshapeBtn.textContent=landscape?"\u25AF Nakatayo":"\u21BB Horizontal";
 }
-vshapeBtn.onclick=()=>{if(current)flipShape(current)};
-function openViewer(c){
+function setLandscape(on){
+  landscape=on;syncViewerShape();
+  if(on){
+    /* subukang i-lock ang phone sa landscape; kung hindi suportado, iikot ng CSS ang player */
+    const go=viewer.requestFullscreen||viewer.webkitRequestFullscreen;
+    const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape").catch(()=>{})}catch(e){}};
+    try{const r=go&&go.call(viewer);if(r&&r.then)r.then(lock).catch(()=>{});else lock()}catch(e){lock()}
+  }else{
+    try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}
+    if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  }
+}
+vshapeBtn.onclick=()=>setLandscape(!landscape);
+function openViewer(c,land){
   const v=c.v;
-  current=c;syncViewerShape();
+  current=c;landscape=!!land;syncViewerShape();
+  if(land)setLandscape(true);
   vframe.innerHTML="";
   const f=makeFrame(v.link,v.title);
   f.loading="eager";
@@ -3976,6 +3983,8 @@ function closeViewer(fromPop){
   if(!viewer.classList.contains("open"))return;
   viewer.classList.remove("open");
   current=null;
+  if(landscape)setLandscape(false);
+  landscape=false;viewer.classList.remove("land");
   vframe.innerHTML="";vframe.classList.remove("loading");
   document.documentElement.style.overflow="";
   if(!fromPop&&history.state&&history.state.vv)history.back();
@@ -3998,7 +4007,6 @@ function play(c){
 }
 function applyShape(c){
   c.box.classList.toggle("vertical",shapeOf(c.v)==="vertical");
-  if(c.shapeBtn)c.shapeBtn.textContent=shapeLabel(c.v);
 }
 function detectShape(c){
   const v=c.v;
@@ -4019,8 +4027,14 @@ VIDEOS.forEach((v,i)=>{
   const c={v:v,box:el.querySelector(".vplayer")};
   const acts=el.querySelector(".vactions");
   const sb=document.createElement("button");sb.type="button";sb.className="vbtn vshape-card";
-  sb.textContent=shapeLabel(v);sb.onclick=()=>flipShape(c);
-  c.shapeBtn=sb;acts.appendChild(sb);
+  sb.textContent="\u2194 Horizontal";
+  sb.onclick=()=>{
+    if(isShare(v.link)){window.open(v.link,"_blank","noopener");return}
+    if(phoneMQ.matches){openViewer(c,true);return}
+    if(!c.box.querySelector("iframe"))play(c);
+    if(fsOK)(c.box.requestFullscreen||c.box.webkitRequestFullscreen).call(c.box);
+  };
+  acts.appendChild(sb);
   if(fsOK||true){
     const fb=document.createElement("button");fb.type="button";fb.className="vbtn";fb.textContent="\u26F6 Buong screen";
     fb.onclick=()=>{if(phoneMQ.matches){openViewer(c);return}if(!c.box.querySelector("iframe"))play(c);if(fsOK)(c.box.requestFullscreen||c.box.webkitRequestFullscreen).call(c.box)};
