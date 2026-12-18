@@ -3917,7 +3917,7 @@ function shapeOf(v){return v.ratio==="vertical"||v.ratio==="wide"?v.ratio:(v._sh
 
 function showPoster(c){
   const v=c.v,box=c.box;
-  box.innerHTML="";box.classList.remove("loading");
+  box.innerHTML="";box.style.height="";box.classList.remove("loading");
   const b=document.createElement("button");b.type="button";b.className="vposter";
   b.setAttribute("aria-label","Panoorin: "+v.title);
   const t=thumbUrl(v);
@@ -3959,7 +3959,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeViewer()});
 function play(c){
   const v=c.v;
   if(isShare(v.link)){window.open(v.link,"_blank","noopener");return}
-  if(phoneMQ.matches){openViewer(c);return}
   /* isa lang ang tumutugtog: ibalik sa poster ang iba para makatipid sa data */
   cards.forEach(o=>{if(o!==c&&o.box.querySelector("iframe"))showPoster(o)});
   c.box.innerHTML="";
@@ -3968,9 +3967,22 @@ function play(c){
   c.box.classList.add("loading");
   f.addEventListener("load",()=>c.box.classList.remove("loading"));
   c.box.appendChild(f);
+  fitFrame(c);
+}
+/* Ire-render ang Drive player sa laki ng desktop, tapos paliitin para kumasya sa lapad ng phone.
+   Ganito, buo at pareho ang makikita sa desktop at mobile. */
+function fitFrame(c){
+  const f=c.box.querySelector("iframe");if(!f)return;
+  const vert=c.box.classList.contains("vertical");
+  const vw=vert?405:700,vh=vert?720:394;
+  const k=Math.min(1,c.box.clientWidth/vw);
+  if(k>=1||!c.box.clientWidth){f.style.cssText="";return}
+  f.style.cssText="inset:auto;left:0;top:0;width:"+vw+"px;height:"+vh+"px;transform:scale("+k+");transform-origin:0 0";
+  c.box.style.height=Math.round(vh*k)+"px";
 }
 function applyShape(c){
   c.box.classList.toggle("vertical",shapeOf(c.v)==="vertical");
+  c.box.style.height="";fitFrame(c);
 }
 function detectShape(c){
   const v=c.v;
@@ -3998,6 +4010,7 @@ VIDEOS.forEach((v,i)=>{
   const ob=document.createElement("a");ob.className="vbtn";ob.target="_blank";ob.rel="noopener";ob.href=v.link;ob.textContent="\u2601 Buksan sa Drive";
   acts.appendChild(ob);
   cards.push(c);stack.appendChild(el);
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(c.box.querySelector("iframe")){c.box.style.height="";fitFrame(c)}}).observe(el);
   applyShape(c);showPoster(c);detectShape(c);
 });
 
