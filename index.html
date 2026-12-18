@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 
 <meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
 <meta name="theme-color"
 content="#27323a">
@@ -2601,7 +2601,7 @@ section[id]{scroll-margin-top:70px}
 
 .yt-viewer{display:contents}
 .yt-bar{display:none}
-@media(max-width:850px){
+@media (max-width:850px),(orientation:landscape) and (max-height:520px) and (pointer:coarse){
 #video{padding-top:34px;padding-bottom:40px}
 #video .section-heading{margin-bottom:20px}
 .yt{display:block;margin:0}
@@ -2610,9 +2610,10 @@ section[id]{scroll-margin-top:70px}
 .yt-side{position:static;max-height:none;overflow:visible;padding:0}
 .yt-side-title{padding:0 2px;font-size:15px}
 .yt-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.yt-list{grid-template-columns:1fr}}
 .yt-item{flex-direction:column;gap:0;padding:0;overflow:hidden;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 6px 18px rgba(29,37,43,.07)}
 .yt-item:hover,.yt-item.active{background:#fff}
-.yt-thumb{flex:none;width:100%;aspect-ratio:4/5;border-radius:0}
+.yt-thumb{flex:none;width:100%;aspect-ratio:16/9;border-radius:0}
 .yt-thumb .yt-ico{width:48px;height:48px;padding-left:3px;font-size:18px;background:var(--orange-btn);box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .yt-num{left:8px;top:8px}
 .yt-text{width:100%;padding:10px 11px 13px}
@@ -2659,6 +2660,30 @@ section[id]{scroll-margin-top:70px}
 .cert-actions button{min-height:48px;padding:10px 22px;border:0;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;color:#fff;background:var(--brand-orange)}
 .cert-actions button.alt{background:#333F48}
 #certCanvas{display:none;width:100%;height:auto;margin-top:16px;border-radius:10px;box-shadow:0 8px 24px rgba(29,37,43,.2)}
+
+/* ===== VIDEO FITS ANY SCREEN + ROTATION ===== */
+/* Full-screen player: the frame fills the whole screen and the player
+   (Drive / YouTube) fits the video inside it, so vertical videos fill the
+   height in portrait and wide videos fill the width in landscape. */
+@media (max-width:850px),(orientation:landscape) and (max-height:520px) and (pointer:coarse){
+.yt-viewer{height:100vh;height:100dvh;width:100vw;width:100dvw}
+.yt-stage{padding:0;align-items:center;justify-content:center}
+.player.vertical,.player.wide{height:auto;max-width:none;max-height:100vh;max-height:100dvh}
+.player.vertical{aspect-ratio:9/16;width:min(100vw,calc(100vh*9/16));width:min(100dvw,calc(100dvh*9/16))}
+.player.wide{aspect-ratio:16/9;width:min(100vw,calc(100vh*16/9));width:min(100dvw,calc(100dvh*16/9))}
+.yt-meta{max-height:60vh;max-height:60dvh}
+}
+/* landscape phones: more cards per row, compact bottom sheet */
+@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){
+.yt-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+.yt-thumb{aspect-ratio:16/10}
+.yt-meta{left:auto;right:0;width:min(46vw,420px);top:0;max-height:none;border-radius:22px 0 0 22px;padding-right:calc(14px + env(safe-area-inset-right,0px))}
+.yt-bar{padding-top:calc(6px + env(safe-area-inset-top,0px))}
+}
+/* tablets / desktop: keep the player within the visible height */
+@media (min-width:851px){
+.player.vertical{width:min(100%,calc(72vh*9/16));width:min(100%,calc(72dvh*9/16))}
+}
 </style>
 
 </head>
@@ -3404,7 +3429,7 @@ Panoorin ang mga video tungkol sa AWD at sa proyekto.
 </div>
 
 <div class="yt-stage" id="stage">
-<div class="player vertical" id="player"></div>
+<div class="player wide" id="player"></div>
 </div>
 
 <div class="yt-meta">
@@ -4032,7 +4057,7 @@ function select(i,go){
   $("nowTitle").textContent=v.title;
   $("nowDesc").textContent=v.description||"";$("nowDesc").hidden=!v.description;
   $("nowCount").textContent="Video "+(i+1)+" ng "+VIDEOS.length;
-  player.className="player "+(v.ratio==="wide"?"wide":"vertical");
+  player.className="player "+(v.ratio==="vertical"?"vertical":"wide");
   $("openBtn").href=v.link;
   $("prevBtn").disabled=i===0;
   $("nextBtn").disabled=i===VIDEOS.length-1;
